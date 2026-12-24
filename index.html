@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>circular systems lab. | Seoul National University</title>
 
-  <!-- Fonts: Newsreader (Editorial Serif), Cabin (EN Sans), Pretendard & Noto Sans KR (KR Sans) -->
+  <!-- Fonts: Newsreader (Editorial Serif), Cabin (EN Sans), Pretendard (KR Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
 
   <style>
@@ -18,16 +18,15 @@
     :root {
       --bg: #FBF9F5;            /* Warm Beige */
       --surface: #FFFFFF;       /* Clean White */
-      --frame-bg: #F4EFE6;      /* Soft Warm Key Visual Frame */
-      --text-en: #302D2B;       /* Warm Charcoal */
-      --text-kr: #6B6560;       /* Muted Warm Gray */
-      --accent: #B85E38;        /* Terracotta Editorial Serif */
-      --apricot: #E7B69A;       /* Pastel Apricot Highlight */
-      --hairline: #E7E1DA;      /* Soft Stone Divider */
+      --frame-bg: #F4EFE6;      /* Soft Warm Visual Container */
+      --text-primary: #302D2B;  /* Warm Charcoal */
+      --text-secondary: #6B6560;/* Muted Warm Gray */
+      --accent: #B85E38;        /* Terracotta */
+      --border: #E5DFD7;        /* Subtle Warm Stone Border */
 
       --font-serif: 'Newsreader', Georgia, serif;
-      --font-en: 'Cabin', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-kr: 'Pretendard', 'Noto Sans KR', 'Cabin', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'Cabin', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-kr: 'Pretendard', 'Cabin', -apple-system, BlinkMacSystemFont, sans-serif;
 
       --max-w: 1040px;
       --radius: 14px;
@@ -47,9 +46,9 @@
 
     body {
       background-color: var(--bg);
-      color: var(--text-en);
+      color: var(--text-primary);
       font-family: var(--font-en);
-      line-height: 1.58;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
@@ -73,37 +72,37 @@
       padding: 0 24px;
     }
 
-    /* Editorial Serif Label (Normal letter-spacing, no wide tracking) */
+    /* Editorial Serif Utility — Natural Tracking (No Wide Letter-Spacing) */
     .serif-accent {
       display: inline-block;
       font-family: var(--font-serif);
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 500;
       color: var(--accent);
       letter-spacing: 0;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
-    /* Bilingual Text Utilities (No middots, clean mobile-friendly KR sizing) */
+    /* Bilingual Text Utilities — Mobile-Friendly Korean Sizing (15px) */
     .en-text {
       font-family: var(--font-en);
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 400;
-      color: var(--text-en);
+      color: var(--text-primary);
       line-height: 1.55;
     }
 
     .kr-text {
       font-family: var(--font-kr);
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 400;
-      color: var(--text-kr);
-      line-height: 1.6;
+      color: var(--text-secondary);
+      line-height: 1.62;
       margin-top: 4px;
     }
 
     /* =========================================================
-       2. Top Navigation Bar (Sticky, Exact Requested Menu Order)
+       2. Sticky Top Navigation Bar
        ========================================================= */
     .site-header {
       position: sticky;
@@ -111,7 +110,7 @@
       z-index: 50;
       background: rgba(251, 249, 245, 0.95);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
@@ -124,9 +123,9 @@
 
     .brand-logo {
       font-family: var(--font-en);
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 700;
-      color: var(--text-en);
+      color: var(--text-primary);
       letter-spacing: -0.02em;
       white-space: nowrap;
     }
@@ -134,26 +133,26 @@
     .nav-desktop {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 26px;
       list-style: none;
     }
 
     .nav-link {
       position: relative;
       font-family: var(--font-en);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 500;
-      color: var(--text-kr);
+      color: var(--text-secondary);
       padding: 6px 0;
       transition: color 0.18s ease;
     }
 
     .nav-link:hover {
-      color: var(--text-en);
+      color: var(--text-primary);
     }
 
     .nav-link.active {
-      color: var(--text-en);
+      color: var(--text-primary);
       font-weight: 700;
     }
 
@@ -169,16 +168,16 @@
     }
 
     .nav-link.active::after {
-      background: var(--apricot);
+      background: var(--accent);
     }
 
     /* Mobile Hamburger Button */
     .hamburger-btn {
       display: none;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 8px;
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--border);
       background: var(--surface);
       align-items: center;
       justify-content: center;
@@ -190,15 +189,16 @@
       display: block;
       width: 18px;
       height: 1.8px;
-      background: var(--text-en);
+      background: var(--text-primary);
       border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     .mobile-nav {
       display: none;
-      border-top: 1px solid var(--hairline);
+      border-top: 1px solid var(--border);
       background: var(--bg);
-      padding: 10px 24px 18px;
+      padding: 8px 24px 18px;
     }
 
     .mobile-nav.open {
@@ -208,10 +208,10 @@
     .mobile-nav-link {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(231, 225, 218, 0.7);
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
     }
 
     .mobile-nav-link:last-child {
@@ -220,15 +220,15 @@
 
     .mobile-nav-link .m-en {
       font-family: var(--font-en);
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 500;
-      color: var(--text-en);
+      color: var(--text-primary);
     }
 
     .mobile-nav-link .m-kr {
       font-family: var(--font-kr);
-      font-size: 14.5px;
-      color: var(--text-kr);
+      font-size: 15px;
+      color: var(--text-secondary);
     }
 
     .mobile-nav-link.active .m-en {
@@ -240,46 +240,46 @@
        3. Hero Section
        ========================================================= */
     .hero-section {
-      padding: 64px 0 60px;
+      padding: 68px 0 64px;
     }
 
     .hero-copy {
-      max-width: 720px;
+      max-width: 740px;
     }
 
     .hero-title-en {
       font-family: var(--font-en);
-      font-size: clamp(2.25rem, 5.2vw, 3rem);
+      font-size: clamp(2.35rem, 5.4vw, 3.1rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.12;
-      color: var(--text-en);
+      color: var(--text-primary);
       margin-top: 12px;
     }
 
     .hero-title-kr {
       font-family: var(--font-kr);
-      font-size: clamp(1.25rem, 2.8vw, 1.48rem);
+      font-size: clamp(1.28rem, 2.8vw, 1.52rem);
       font-weight: 500;
-      color: var(--text-kr);
-      line-height: 1.4;
+      color: var(--text-secondary);
+      line-height: 1.42;
       margin-top: 8px;
     }
 
-    .hero-desc {
-      margin-top: 22px;
-      max-width: 620px;
+    .hero-lead {
+      margin-top: 24px;
+      max-width: 640px;
     }
 
     .hero-cta-wrap {
-      margin-top: 30px;
+      margin-top: 32px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: baseline;
-      gap: 10px;
-      background-color: var(--text-en);
+      gap: 12px;
+      background-color: var(--text-primary);
       color: #FFFFFF;
       padding: 13px 26px;
       border-radius: 999px;
@@ -293,22 +293,22 @@
 
     .btn-primary .b-en {
       font-family: var(--font-en);
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 600;
     }
 
     .btn-primary .b-kr {
       font-family: var(--font-kr);
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 400;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
-    /* Key Visual Container */
+    /* Custom Isometric Architectural & Circular Flow Visual */
     .hero-visual-frame {
-      margin-top: 44px;
+      margin-top: 46px;
       background-color: var(--frame-bg);
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
     }
@@ -320,92 +320,90 @@
     }
 
     /* =========================================================
-       4. Three Clear Research Stories Section
+       4. Research Highlights Section (3 Editorial Columns, No Heavy Boxes)
        ========================================================= */
-    .stories-section {
-      padding: 60px 0 76px;
-      border-top: 1px solid var(--hairline);
+    .highlights-section {
+      padding: 56px 0 80px;
+      border-top: 1px solid var(--border);
     }
 
-    .section-head {
+    .section-header {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
     }
 
-    .section-head-kr {
+    .section-header-kr {
       font-family: var(--font-kr);
-      font-size: 15px;
-      color: var(--text-kr);
+      font-size: 15.5px;
+      color: var(--text-secondary);
     }
 
-    .stories-grid {
+    .highlights-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 36px;
     }
 
-    .story-card {
+    .highlight-col {
       display: flex;
       flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius);
-      padding: 22px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      transition: border-color 0.2s ease;
     }
 
-    .story-card:hover {
-      border-color: var(--apricot);
-      transform: translateY(-2px);
+    .highlight-col:hover {
+      border-top-color: var(--accent);
     }
 
-    .story-graphic {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: var(--bg);
-      border: 1px solid rgba(231, 225, 218, 0.75);
-      border-radius: 8px;
-      margin-bottom: 20px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .story-category {
+    .highlight-num {
       font-family: var(--font-serif);
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       font-weight: 500;
       color: var(--accent);
-      letter-spacing: 0;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
-    .story-q-en {
+    .highlight-title-en {
       font-family: var(--font-en);
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-weight: 700;
-      color: var(--text-en);
-      line-height: 1.3;
+      color: var(--text-primary);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
     }
 
-    .story-q-kr {
+    .highlight-title-kr {
       font-family: var(--font-kr);
-      font-size: 14.5px;
-      font-weight: 400;
-      color: var(--text-kr);
-      line-height: 1.55;
-      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .highlight-desc {
+      margin-top: 14px;
+    }
+
+    .highlight-desc .en-text {
+      font-size: 15.5px;
+      line-height: 1.52;
+    }
+
+    .highlight-desc .kr-text {
+      font-size: 14.8px;
+      line-height: 1.6;
+      margin-top: 6px;
     }
 
     /* =========================================================
        5. Minimal Footer
        ========================================================= */
     .site-footer {
-      border-top: 1px solid var(--hairline);
+      border-top: 1px solid var(--border);
       padding: 40px 0 56px;
     }
 
@@ -414,52 +412,34 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 24px;
+      gap: 20px;
     }
 
     .footer-brand {
       font-family: var(--font-en);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--text-en);
+      color: var(--text-primary);
       margin-bottom: 6px;
     }
 
-    .footer-dept-en {
-      font-size: 14.5px;
-      color: var(--text-en);
+    .footer-dept {
+      font-family: var(--font-en);
+      font-size: 15px;
+      color: var(--text-secondary);
       line-height: 1.5;
-    }
-
-    .footer-dept-kr {
-      font-family: var(--font-kr);
-      font-size: 14.5px;
-      color: var(--text-kr);
-      margin-top: 2px;
-    }
-
-    .footer-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      font-size: 14.5px;
-      color: var(--text-kr);
+      gap: 20px;
+      font-size: 15px;
+      color: var(--text-secondary);
     }
 
     .footer-links a:hover {
-      color: var(--text-en);
-    }
-
-    .footer-copy {
-      font-size: 14px;
-      color: var(--text-kr);
+      color: var(--accent);
     }
 
     /* =========================================================
@@ -475,24 +455,20 @@
       }
 
       .hero-section {
-        padding: 42px 0 46px;
+        padding: 44px 0 48px;
       }
 
       .hero-visual-frame {
-        margin-top: 32px;
+        margin-top: 34px;
       }
 
-      .stories-section {
-        padding: 44px 0 56px;
+      .highlights-section {
+        padding: 44px 0 60px;
       }
 
-      .stories-grid {
+      .highlights-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .footer-right {
-        align-items: flex-start;
+        gap: 28px;
       }
     }
   </style>
@@ -500,7 +476,7 @@
 <body>
 
   <!-- =========================================================
-       TOP NAVIGATION BAR (Exact Order: Home, About, People, Research, Publications, Explore, Join)
+       STICKY TOP NAVIGATION (Exact Requested Order)
        ========================================================= -->
   <header class="site-header">
     <div class="container header-inner">
@@ -537,7 +513,7 @@
   <main class="container">
 
     <!-- =========================================================
-         1. HERO SECTION
+         HERO SECTION
          ========================================================= -->
     <section class="hero-section">
       <div class="hero-copy">
@@ -545,7 +521,7 @@
         <h1 class="hero-title-en">Where do resources go?</h1>
         <p class="hero-title-kr">자원은 어디로 향하는가</p>
 
-        <div class="hero-desc">
+        <div class="hero-lead">
           <p class="en-text">We map materials and carbon to explore a more circular future.</p>
           <p class="kr-text">순환경제와 탄소중립 미래를 위한 물질과 탄소 흐름의 정량화 연구</p>
         </div>
@@ -558,165 +534,140 @@
         </div>
       </div>
 
-      <!-- Key Visual: Minimal Isometric 3D Urban Building Stock SVG -->
+      <!-- Minimalist Isometric Architectural & Circular Resource Flow SVG -->
       <div class="hero-visual-frame">
-        <svg class="hero-visual-svg" viewBox="0 0 960 400" role="img" aria-label="Urban Material Stock and Embodied Carbon Isometric Illustration">
+        <svg class="hero-visual-svg" viewBox="0 0 960 390" role="img" aria-label="Urban buildings and circular resource flows illustration">
           <defs>
-            <linearGradient id="bgGround" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="groundGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#F6F2EA" />
               <stop offset="100%" stop-color="#ECE6DC" />
             </linearGradient>
-            <linearGradient id="towerLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#C8633B" />
-              <stop offset="55%" stop-color="#E7A67E" />
-              <stop offset="100%" stop-color="#F5D9BC" />
+            <linearGradient id="terracottaL" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#B85E38" />
+              <stop offset="60%" stop-color="#D98B68" />
+              <stop offset="100%" stop-color="#EED2BF" />
             </linearGradient>
-            <linearGradient id="towerRight" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#A64B28" />
-              <stop offset="55%" stop-color="#CC8660" />
-              <stop offset="100%" stop-color="#E4BA98" />
+            <linearGradient id="terracottaR" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#9B4B2A" />
+              <stop offset="60%" stop-color="#BF7352" />
+              <stop offset="100%" stop-color="#DCBCA6" />
             </linearGradient>
-            <linearGradient id="rearLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#DF8E65" />
-              <stop offset="100%" stop-color="#F4D8C1" />
+            <linearGradient id="softTerraL" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#D6835E" />
+              <stop offset="100%" stop-color="#F0D8C8" />
             </linearGradient>
-            <linearGradient id="rearRight" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#C37049" />
-              <stop offset="100%" stop-color="#E2BA9C" />
+            <linearGradient id="softTerraR" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#BA6A47" />
+              <stop offset="100%" stop-color="#DEC2B0" />
             </linearGradient>
           </defs>
 
-          <rect width="960" height="400" fill="url(#bgGround)" />
+          <rect width="960" height="390" fill="url(#groundGrad)" />
 
-          <!-- Subtle Isometric Street Network -->
-          <g stroke="#E3DCD2" stroke-width="20" fill="none">
-            <line x1="20" y1="210" x2="540" y2="430" />
-            <line x1="260" y1="-20" x2="940" y2="270" />
-            <line x1="40" y1="330" x2="720" y2="-20" />
-            <line x1="360" y1="430" x2="980" y2="110" />
+          <!-- Subtle Isometric Urban Grid -->
+          <g stroke="#E5DFD7" stroke-width="18" fill="none">
+            <line x1="20" y1="205" x2="540" y2="425" />
+            <line x1="260" y1="-25" x2="940" y2="265" />
+            <line x1="40" y1="325" x2="720" y2="-25" />
+            <line x1="360" y1="425" x2="980" y2="105" />
           </g>
 
-          <!-- Soft Sage Urban Green Strip -->
-          <polygon points="195,245 435,120 475,138 235,263" fill="#C9D5C3" />
+          <!-- Circular Resource Flow Arcs -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M 245 225 C 305 295, 420 335, 555 295 C 665 262, 720 198, 710 142" stroke="#B85E38" stroke-width="2" stroke-dasharray="6 6" opacity="0.55" />
+            <path d="M 710 142 C 675 72, 540 38, 410 68 C 305 92, 220 155, 245 225" stroke="#6B6560" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.4" />
+            <circle cx="245" cy="225" r="4.5" fill="#B85E38" />
+            <circle cx="710" cy="142" r="4.5" fill="#B85E38" />
+            <circle cx="410" cy="68" r="3.5" fill="#6B6560" />
+          </g>
 
-          <!-- Context Architectural Massing (Warm Beige & Stone) -->
+          <!-- Context Stone Gray & Warm Beige Architectural Blocks -->
           <g>
             <!-- Left Block -->
-            <polygon points="120,125 200,82 260,112 180,155" fill="#FBF9F5" stroke="#E5DFD6" />
-            <polygon points="120,125 180,155 180,235 120,205" fill="#EFEAE1" stroke="#E1DAD0" />
-            <polygon points="180,155 260,112 260,192 180,235" fill="#E3DCD2" stroke="#D8D0C6" />
+            <polygon points="118,130 196,88 256,118 178,160" fill="#FBF9F5" stroke="#E5DFD7" />
+            <polygon points="118,130 178,160 178,236 118,206" fill="#EFEAE1" stroke="#E0D9CF" />
+            <polygon points="178,160 256,118 256,194 178,236" fill="#E3DCD2" stroke="#D7CFC4" />
 
-            <!-- Back Center Tall -->
-            <polygon points="480,45 560,2 620,32 540,75" fill="#FBF9F5" stroke="#E5DFD6" />
-            <polygon points="480,45 540,75 540,210 480,180" fill="#F1ECE4" stroke="#E1DAD0" />
-            <polygon points="540,75 620,32 620,167 540,210" fill="#E5DFD6" stroke="#D8D0C6" />
+            <!-- Back Center Block -->
+            <polygon points="482,48 560,6 620,36 542,78" fill="#FBF9F5" stroke="#E5DFD7" />
+            <polygon points="482,48 542,78 542,208 482,178" fill="#F0EBE3" stroke="#E0D9CF" />
+            <polygon points="542,78 620,36 620,166 542,208" fill="#E4DDD4" stroke="#D7CFC4" />
 
             <!-- Right Block -->
-            <polygon points="690,115 770,72 835,105 755,148" fill="#FBF9F5" stroke="#E5DFD6" />
-            <polygon points="690,115 755,148 755,255 690,222" fill="#EFEAE1" stroke="#E1DAD0" />
-            <polygon points="755,148 835,105 835,212 755,255" fill="#E2DBD1" stroke="#D8D0C6" />
+            <polygon points="692,118 770,76 832,108 754,150" fill="#FBF9F5" stroke="#E5DFD7" />
+            <polygon points="692,118 754,150 754,252 692,220" fill="#EFEAE1" stroke="#E0D9CF" />
+            <polygon points="754,150 832,108 832,210 754,252" fill="#E2DBD1" stroke="#D7CFC4" />
 
             <!-- Bottom Left Low -->
-            <polygon points="110,285 185,245 250,278 175,318" fill="#FBF9F5" stroke="#E5DFD6" />
-            <polygon points="110,285 175,318 175,365 110,332" fill="#EFEAE1" stroke="#E1DAD0" />
-            <polygon points="175,318 250,278 250,325 175,365" fill="#E3DCD2" stroke="#D8D0C6" />
+            <polygon points="115,282 188,244 250,276 177,314" fill="#FBF9F5" stroke="#E5DFD7" />
+            <polygon points="115,282 177,314 177,358 115,326" fill="#EFEAE1" stroke="#E0D9CF" />
+            <polygon points="177,314 250,276 250,320 177,358" fill="#E3DCD2" stroke="#D7CFC4" />
 
             <!-- Bottom Right Low -->
-            <polygon points="630,270 705,230 770,263 695,303" fill="#FBF9F5" stroke="#E5DFD6" />
-            <polygon points="630,270 695,303 695,358 630,325" fill="#EFEAE1" stroke="#E1DAD0" />
-            <polygon points="695,303 770,263 770,318 695,358" fill="#E2DBD1" stroke="#D8D0C6" />
+            <polygon points="632,268 705,230 768,262 695,300" fill="#FBF9F5" stroke="#E5DFD7" />
+            <polygon points="632,268 695,300 695,352 632,320" fill="#EFEAE1" stroke="#E0D9CF" />
+            <polygon points="695,300 768,262 768,314 695,352" fill="#E2DBD1" stroke="#D7CFC4" />
           </g>
 
-          <!-- Focal Material Stock & Embodied Carbon Twin Towers -->
-          <polygon points="355,280 465,336 585,274 475,218" fill="rgba(48,45,43,0.08)" />
-          <polygon points="365,262 465,313 465,330 365,279" fill="#E7E1DA" stroke="#FBF9F5" stroke-width="0.8" />
-          <polygon points="465,313 570,259 570,276 465,330" fill="#D8D0C6" stroke="#FBF9F5" stroke-width="0.8" />
+          <!-- Focal Material Stock Twin Towers (Terracotta Gradient) -->
+          <polygon points="358,274 466,328 582,268 474,214" fill="rgba(48,45,43,0.07)" />
+          <polygon points="368,256 466,306 466,322 368,272" fill="#E5DFD7" stroke="#FBF9F5" stroke-width="0.8" />
+          <polygon points="466,306 568,254 568,270 466,322" fill="#D7CFC4" stroke="#FBF9F5" stroke-width="0.8" />
 
           <!-- Rear Focal Tower -->
-          <polygon points="382,95 446,128 446,282 382,249" fill="url(#rearLeft)" stroke="#FBF9F5" stroke-width="1" />
-          <polygon points="446,128 508,95 508,249 446,282" fill="url(#rearRight)" stroke="#FBF9F5" stroke-width="1" />
-          <polygon points="382,95 444,62 508,95 446,128" fill="#FFFFFF" stroke="#E7E1DA" stroke-width="1" />
+          <polygon points="384,96 446,128 446,276 384,244" fill="url(#softTerraL)" stroke="#FBF9F5" stroke-width="1" />
+          <polygon points="446,128 506,96 506,244 446,276" fill="url(#softTerraR)" stroke="#FBF9F5" stroke-width="1" />
+          <polygon points="384,96 444,64 506,96 446,128" fill="#FFFFFF" stroke="#E5DFD7" stroke-width="1" />
 
           <!-- Front Focal Tower -->
-          <polygon points="440,152 502,184 502,315 440,283" fill="url(#towerLeft)" stroke="#FBF9F5" stroke-width="1" />
-          <polygon points="502,184 562,152 562,283 502,315" fill="url(#towerRight)" stroke="#FBF9F5" stroke-width="1" />
-          <polygon points="440,152 500,120 562,152 502,184" fill="#FFFFFF" stroke="#E7E1DA" stroke-width="1" />
+          <polygon points="442,150 502,182 502,308 442,276" fill="url(#terracottaL)" stroke="#FBF9F5" stroke-width="1" />
+          <polygon points="502,182 560,150 560,276 502,308" fill="url(#terracottaR)" stroke="#FBF9F5" stroke-width="1" />
+          <polygon points="442,150 500,118 560,150 502,182" fill="#FFFFFF" stroke="#E5DFD7" stroke-width="1" />
         </svg>
       </div>
     </section>
 
     <!-- =========================================================
-         2. THREE CLEAR RESEARCH STORIES SECTION
+         RESEARCH HIGHLIGHTS (3 Clean Editorial Columns)
          ========================================================= -->
-    <section class="stories-section" aria-label="Research Stories">
-      <div class="section-head">
-        <span class="serif-accent" style="font-size: 1.2rem;">Research Stories</span>
-        <span class="section-head-kr">핵심 연구 주제</span>
+    <section class="highlights-section" aria-label="Research Highlights">
+      <div class="section-header">
+        <span class="serif-accent" style="font-size: 1.22rem;">Research Highlights</span>
+        <span class="section-header-kr">핵심 연구 분야</span>
       </div>
 
-      <div class="stories-grid">
-        <!-- Card 1: Buildings and cities -->
-        <a class="story-card" href="research.html">
-          <div class="story-graphic">
-            <svg viewBox="0 0 260 150" width="100%" height="100%" aria-hidden="true">
-              <line x1="24" y1="126" x2="236" y2="126" stroke="#E7E1DA" stroke-width="1" />
-              <line x1="24" y1="86" x2="236" y2="86" stroke="#E7E1DA" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="24" y1="46" x2="236" y2="46" stroke="#E7E1DA" stroke-width="1" stroke-dasharray="3 3" />
-              <rect x="38" y="84" width="22" height="42" rx="2" fill="#DDD7CE" />
-              <rect x="74" y="64" width="22" height="62" rx="2" fill="#B5AFA6" />
-              <rect x="110" y="34" width="22" height="92" rx="2" fill="#E7B69A" />
-              <rect x="146" y="54" width="22" height="72" rx="2" fill="#9BB0A5" />
-              <rect x="182" y="42" width="22" height="84" rx="2" fill="#B85E38" />
-              <polyline points="49,92 85,72 121,44 157,62 193,34" fill="none" stroke="#302D2B" stroke-width="1.6" />
-              <circle cx="49" cy="92" r="3" fill="#FFFFFF" stroke="#302D2B" stroke-width="1.5" />
-              <circle cx="121" cy="44" r="3" fill="#FFFFFF" stroke="#302D2B" stroke-width="1.5" />
-              <circle cx="193" cy="34" r="3" fill="#FFFFFF" stroke="#302D2B" stroke-width="1.5" />
-            </svg>
+      <div class="highlights-grid">
+        <!-- Column 1: Buildings -->
+        <a class="highlight-col" href="research.html">
+          <span class="highlight-num">01</span>
+          <h2 class="highlight-title-en">Buildings</h2>
+          <p class="highlight-title-kr">도시와 건축물 스톡</p>
+          <div class="highlight-desc">
+            <p class="en-text">Spatial mapping of urban material stocks and embodied carbon</p>
+            <p class="kr-text">도시 건축물 자재 축적량 및 내재탄소의 공간적 정량화</p>
           </div>
-          <span class="story-category">Buildings and cities</span>
-          <h2 class="story-q-en">What is hidden in our cities?</h2>
-          <p class="story-q-kr">도시와 건축물 속에 축적된 자원과 내재탄소</p>
         </a>
 
-        <!-- Card 2: Materials and waste -->
-        <a class="story-card" href="research.html">
-          <div class="story-graphic">
-            <svg viewBox="0 0 260 150" width="100%" height="100%" aria-hidden="true">
-              <path d="M 52 46 C 95 46, 95 42, 130 42" stroke="#E7B69A" stroke-width="14" fill="none" opacity="0.88" />
-              <path d="M 52 74 C 95 74, 95 76, 130 76" stroke="#DDD6CC" stroke-width="16" fill="none" />
-              <path d="M 52 104 C 95 104, 95 106, 130 106" stroke="#B5AFA6" stroke-width="10" fill="none" />
-              <path d="M 148 44 C 178 44, 178 42, 208 42" stroke="#B85E38" stroke-width="12" fill="none" opacity="0.82" />
-              <path d="M 148 76 C 178 76, 178 76, 208 76" stroke="#9BB0A5" stroke-width="14" fill="none" />
-              <path d="M 148 106 C 178 106, 178 112, 208 112" stroke="#C8C1B7" stroke-width="8" fill="none" />
-              <rect x="34" y="32" width="18" height="84" rx="2" fill="#302D2B" />
-              <rect x="130" y="28" width="18" height="90" rx="2" fill="#E7B69A" />
-              <rect x="208" y="32" width="18" height="54" rx="2" fill="#9BB0A5" />
-              <rect x="208" y="98" width="18" height="22" rx="2" fill="#B5AFA6" />
-            </svg>
+        <!-- Column 2: Materials -->
+        <a class="highlight-col" href="research.html">
+          <span class="highlight-num">02</span>
+          <h2 class="highlight-title-en">Materials</h2>
+          <p class="highlight-title-kr">물질 순환과 재활용</p>
+          <div class="highlight-desc">
+            <p class="en-text">Multi-life-cycle material flow analysis for plastics and critical metals</p>
+            <p class="kr-text">플라스틱 및 핵심 광물의 다회 순환 물질흐름분석</p>
           </div>
-          <span class="story-category">Materials and waste</span>
-          <h2 class="story-q-en">What happens after use?</h2>
-          <p class="story-q-kr">플라스틱·배터리·태양광의 사용 후 흐름과 회수</p>
         </a>
 
-        <!-- Card 3: Carbon and choices -->
-        <a class="story-card" href="research.html">
-          <div class="story-graphic">
-            <svg viewBox="0 0 260 150" width="100%" height="100%" aria-hidden="true">
-              <line x1="24" y1="120" x2="236" y2="120" stroke="#E7E1DA" stroke-width="1" />
-              <line x1="24" y1="78" x2="236" y2="78" stroke="#E7E1DA" stroke-width="1" />
-              <line x1="24" y1="36" x2="236" y2="36" stroke="#E7E1DA" stroke-width="1" />
-              <polyline points="32,102 82,86 132,68 182,48 228,32" fill="none" stroke="#B85E38" stroke-width="2.2" />
-              <polyline points="32,108 82,94 132,84 182,70 228,58" fill="none" stroke="#302D2B" stroke-width="2" />
-              <polyline points="32,114 82,104 132,96 182,92 228,88" fill="none" stroke="#9BB0A5" stroke-width="2.2" />
-              <circle cx="228" cy="32" r="3.5" fill="#FFFFFF" stroke="#B85E38" stroke-width="2" />
-              <circle cx="228" cy="58" r="3.5" fill="#FFFFFF" stroke="#302D2B" stroke-width="2" />
-              <circle cx="228" cy="88" r="3.5" fill="#FFFFFF" stroke="#9BB0A5" stroke-width="2" />
-            </svg>
+        <!-- Column 3: Carbon -->
+        <a class="highlight-col" href="research.html">
+          <span class="highlight-num">03</span>
+          <h2 class="highlight-title-en">Carbon</h2>
+          <p class="highlight-title-kr">전과정 탄소 평가</p>
+          <div class="highlight-desc">
+            <p class="en-text">Life cycle assessment for low-carbon energy and digital infrastructure</p>
+            <p class="kr-text">저탄소 에너지 및 디지털 인프라의 전과정 탄소 평가</p>
           </div>
-          <span class="story-category">Carbon and choices</span>
-          <h2 class="story-q-en">How do we make better decisions?</h2>
-          <p class="story-q-kr">전과정 평가를 통한 순환경제 대안 비교</p>
         </a>
       </div>
     </section>
@@ -724,24 +675,20 @@
   </main>
 
   <!-- =========================================================
-       3. MINIMAL FOOTER
+       MINIMAL FOOTER
        ========================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
         <div class="footer-brand">circular systems lab.</div>
-        <p class="footer-dept-en">Department of Civil, Urban and Environmental Engineering, Seoul National University</p>
-        <p class="footer-dept-kr">서울대학교 건설환경도시공학부</p>
+        <p class="footer-dept">Department of Civil and Environmental Engineering, Seoul National University</p>
       </div>
 
-      <div class="footer-right">
-        <div class="footer-links">
-          <a href="about.html">About</a>
-          <a href="people.html">People</a>
-          <a href="research.html">Research</a>
-          <a href="join.html">Join</a>
-        </div>
-        <p class="footer-copy">© 2026 Circular Systems Lab</p>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="join.html">Join</a>
       </div>
     </div>
   </footer>
