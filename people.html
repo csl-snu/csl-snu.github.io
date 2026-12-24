@@ -1,1249 +1,400 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>People — circular systems lab. | Seoul National University</title>
-
-  <!-- Fonts: Newsreader (Editorial Serif), Cabin (UI & Nav), Pretendard (Korean & Body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
-
-  <style>
-    /* =========================================================
-       1. Design System Tokens — Warm Beige Editorial Minimalism
-       ========================================================= */
-    :root {
-      --bg-color: #FBF9F5;
-      --text-primary: #1F2421;
-      --text-secondary: #5C5852;
-      --terracotta: #B85E38;
-      --terracotta-light: #F4ECE6;
-      --border-color: #E5DFD7;
-      --white: #FFFFFF;
-
-      --font-serif: 'Newsreader', Georgia, serif;
-      --font-ui: 'Cabin', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Pretendard', 'Cabin', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      --max-w: 1200px;
-      --header-h: 80px;
-      --radius: 10px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      font-size: 16px;
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background-color: var(--bg-color);
-      color: var(--text-primary);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    ul, ol {
-      list-style: none;
-    }
-
-    button {
-      font-family: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 40px;
-    }
-
-    /* =========================================================
-       2. Sticky Header & 5-Item Navigation
-       ========================================================= */
-    header {
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      background-color: rgba(251, 249, 245, 0.95);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 100;
-    }
-
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: var(--header-h);
-      gap: 24px;
-    }
-
-    .logo {
-      font-family: var(--font-ui);
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: baseline;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: var(--terracotta);
-      margin-left: 2px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      font-family: var(--font-ui);
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-
-    .nav-link {
-      color: var(--text-secondary);
-      padding: 6px 0;
-      position: relative;
-      transition: color 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .nav-link:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-link.active {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .nav-link.active::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background-color: var(--terracotta);
-    }
-
-    /* Mobile Hamburger Button */
-    .mobile-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background-color: var(--white);
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .mobile-toggle span {
-      display: block;
-      width: 18px;
-      height: 1.8px;
-      background-color: var(--text-primary);
-      border-radius: 2px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    /* Slide-down Mobile Navigation Drawer */
-    .mobile-nav {
-      display: none;
-      flex-direction: column;
-      background-color: var(--bg-color);
-      border-top: 1px solid var(--border-color);
-      padding: 8px 40px 20px;
-    }
-
-    .mobile-nav.open {
-      display: flex;
-    }
-
-    .mobile-nav-link {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .mobile-nav-link:last-child {
-      border-bottom: none;
-    }
-
-    .mobile-nav-link .m-en {
-      font-family: var(--font-ui);
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .mobile-nav-link .m-kr {
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .mobile-nav-link.active .m-en {
-      color: var(--terracotta);
-      font-weight: 700;
-    }
-
-    /* =========================================================
-       3. Hero Section
-       ========================================================= */
-    .page-hero {
-      padding: 80px 0 56px;
-    }
-
-    .eyebrow {
-      font-family: var(--font-ui);
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--terracotta);
-      margin-bottom: 16px;
-      font-weight: 600;
-      display: block;
-    }
-
-    .hero-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .page-title {
-      font-family: var(--font-serif);
-      font-size: 3.2rem;
-      font-weight: 400;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .page-subtitle-kr {
-      font-family: var(--font-body);
-      font-size: 1.15rem;
-      font-weight: 400;
-      color: var(--text-secondary);
-    }
-
-    .page-lead {
-      font-family: var(--font-serif);
-      font-size: 1.38rem;
-      font-style: italic;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      max-width: 780px;
-    }
-
-    /* =========================================================
-       4. Shared Section Headers
-       ========================================================= */
-    .people-section {
-      padding: 64px 0;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .section-heading {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 14px;
-      margin-bottom: 40px;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
-    }
-
-    .section-title-kr {
-      font-family: var(--font-body);
-      font-size: 0.96rem;
-      color: var(--text-secondary);
-    }
-
-    /* =========================================================
-       5. Portrait Frame & Monogram Fallback (4:5 Ratio)
-       ========================================================= */
-    .portrait-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background-color: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .portrait-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .portrait-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      background-color: var(--terracotta-light);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .fallback-initials {
-      font-family: var(--font-serif);
-      font-size: 2.4rem;
-      font-weight: 400;
-      color: var(--terracotta);
-      letter-spacing: 0.04em;
-      line-height: 1;
-    }
-
-    .fallback-caption {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      opacity: 0.85;
-      word-break: break-all;
-    }
-
-    /* =========================================================
-       6. Principal Investigator Section (2-Column Editorial)
-       ========================================================= */
-    .pi-layout {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: 56px;
-      align-items: start;
-    }
-
-    .pi-name-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-
-    .pi-name-en {
-      font-family: var(--font-serif);
-      font-size: 2.2rem;
-      font-weight: 500;
-      line-height: 1.15;
-      color: var(--text-primary);
-    }
-
-    .pi-name-kr {
-      font-family: var(--font-body);
-      font-size: 1.15rem;
-      font-weight: 400;
-      color: var(--text-secondary);
-    }
-
-    .pi-role-stack {
-      margin-bottom: 22px;
-    }
-
-    .pi-role-label {
-      font-family: var(--font-ui);
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--terracotta);
-      margin-bottom: 6px;
-    }
-
-    .pi-role-line {
-      font-size: 1rem;
-      color: var(--text-primary);
-      line-height: 1.5;
-    }
-
-    .pi-affiliations {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 28px;
-      max-width: 680px;
-    }
-
-    .pi-bio-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      padding: 24px 0;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      margin-bottom: 24px;
-    }
-
-    .pi-bio-row {
-      display: grid;
-      grid-template-columns: 130px 1fr;
-      gap: 16px;
-      align-items: baseline;
-    }
-
-    .pi-bio-label {
-      font-family: var(--font-ui);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--terracotta);
-    }
-
-    .pi-bio-text {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .pi-contact-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 28px;
-      font-family: var(--font-ui);
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-    }
-
-    .pi-contact-link {
-      color: var(--text-primary);
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 1px;
-      transition: color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .pi-contact-link:hover {
-      color: var(--terracotta);
-      border-bottom-color: var(--terracotta);
-    }
-
-    .pi-scholar-link {
-      color: var(--terracotta);
-      font-weight: 600;
-      border-bottom: 1px solid transparent;
-      padding-bottom: 1px;
-      transition: border-color 0.18s ease;
-    }
-
-    .pi-scholar-link:hover {
-      border-bottom-color: var(--terracotta);
-    }
-
-    /* =========================================================
-       7. Member Card Grid (3-Column Editorial Layout)
-       ========================================================= */
-    .members-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 44px 36px;
-    }
-
-    .member-card {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .member-info {
-      padding-top: 18px;
-    }
-
-    .member-name-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-
-    .member-name-en {
-      font-family: var(--font-serif);
-      font-size: 1.38rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      line-height: 1.25;
-    }
-
-    .member-name-kr {
-      font-family: var(--font-body);
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-    }
-
-    .member-role {
-      font-family: var(--font-ui);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--terracotta);
-      margin-bottom: 10px;
-    }
-
-    .member-research {
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* =========================================================
-       8. Alumni Section (Minimalist 2-Column Typographic List)
-       ========================================================= */
-    .alumni-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 48px 56px;
-    }
-
-    .alumni-group-title {
-      font-family: var(--font-ui);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--terracotta);
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-color);
-      margin-bottom: 6px;
-    }
-
-    .alumni-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .alumni-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .alumni-name {
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .alumni-meta {
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      text-align: right;
-    }
-
-    /* =========================================================
-       9. Unified 3-Column Footer (Matching about.html)
-       ========================================================= */
-    footer {
-      border-top: 1px solid var(--border-color);
-      padding: 48px 0;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      background-color: var(--bg-color);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 32px;
-    }
-
-    .footer-logo {
-      font-family: var(--font-ui);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .footer-logo span {
-      color: var(--terracotta);
-    }
-
-    .footer-affil {
-      font-size: 0.85rem;
-      max-width: 320px;
-      line-height: 1.55;
-    }
-
-    .footer-links h5 {
-      font-family: var(--font-ui);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .footer-links li {
-      margin-bottom: 8px;
-    }
-
-    .footer-links a:hover {
-      color: var(--terracotta);
-    }
-
-    .footer-bottom {
-      border-top: 1px solid var(--border-color);
-      padding-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* =========================================================
-       10. Responsive Breakpoints
-       ========================================================= */
-    @media (max-width: 992px) {
-      .members-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 36px 28px;
-      }
-
-      .pi-layout {
-        grid-template-columns: 220px 1fr;
-        gap: 36px;
-      }
-
-      .page-title {
-        font-size: 2.6rem;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .container {
-        padding: 0 20px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .mobile-toggle {
-        display: inline-flex;
-      }
-
-      .mobile-nav {
-        padding: 8px 20px 20px;
-      }
-
-      .page-hero {
-        padding: 48px 0 36px;
-      }
-
-      .page-title {
-        font-size: 2.2rem;
-      }
-
-      .page-lead {
-        font-size: 1.15rem;
-      }
-
-      .people-section {
-        padding: 48px 0;
-      }
-
-      .pi-layout {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .pi-layout .portrait-frame {
-        max-width: 240px;
-      }
-
-      .pi-bio-row {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
-
-      .alumni-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .members-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- =========================================================
-       STICKY HEADER & 5-ITEM NAVIGATION
-       ========================================================= -->
-  <header>
-    <div class="container nav-container">
-      <a href="index.html" class="logo">circular systems lab<span>.</span></a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="about.html" class="nav-link">About</a>
-        <a href="people.html" class="nav-link active" aria-current="page">People</a>
-        <a href="research.html" class="nav-link">Research</a>
-        <a href="publications.html" class="nav-link">Publications</a>
-        <a href="explore.html" class="nav-link">Explore</a>
-      </nav>
-
-      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false" onclick="toggleMobileNav()">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-      <a href="about.html" class="mobile-nav-link"><span class="m-en">About</span><span class="m-kr">연구실 소개</span></a>
-      <a href="people.html" class="mobile-nav-link active" aria-current="page"><span class="m-en">People</span><span class="m-kr">구성원</span></a>
-      <a href="research.html" class="mobile-nav-link"><span class="m-en">Research</span><span class="m-kr">연구 주제</span></a>
-      <a href="publications.html" class="mobile-nav-link"><span class="m-en">Publications</span><span class="m-kr">출판 및 저작물</span></a>
-      <a href="explore.html" class="mobile-nav-link"><span class="m-en">Explore</span><span class="m-kr">데이터 탐색</span></a>
-    </nav>
-  </header>
-
-  <main>
-
-    <!-- =========================================================
-         1. HERO SECTION
-         ========================================================= -->
-    <section class="page-hero">
-      <div class="container">
-        <span class="eyebrow">Seoul National University</span>
-        <div class="hero-title-row">
-          <h1 class="page-title">People</h1>
-          <span class="page-subtitle-kr">연구실 구성원</span>
-        </div>
-        <p class="page-lead">
-          Researchers, engineers, and thinkers mapping material flows and carbon footprints for a circular economy.
-        </p>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         2. PRINCIPAL INVESTIGATOR
-         ========================================================= -->
-    <section class="people-section" aria-label="Principal Investigator">
-      <div class="container">
-        <div class="section-heading">
-          <h2 class="section-title">Principal Investigator</h2>
-          <span class="section-title-kr">지도교수</span>
-        </div>
-
-        <div class="pi-layout">
-          <!-- Portrait Frame -->
-          <div class="portrait-frame">
-            <img
-              class="portrait-img"
-              src="images/jooyoung.jpg"
-              alt="Jooyoung Park"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="portrait-fallback">
-              <span class="fallback-initials">JP</span>
-              <span class="fallback-caption">images/jooyoung.jpg</span>
-            </div>
-          </div>
-
-          <!-- Bio Details -->
-          <div>
-            <div class="pi-name-row">
-              <h3 class="pi-name-en">Jooyoung Park</h3>
-              <span class="pi-name-kr">박주영</span>
-            </div>
-
-            <div class="pi-role-stack">
-              <p class="pi-role-label">Principal Investigator</p>
-              <p class="pi-role-line">Professor, Department of Civil, Urban, and Environmental Engineering</p>
-              <p class="pi-role-line">Seoul National University</p>
-            </div>
-
-            <p class="pi-affiliations">
-              Integrated Major Program in Resource Recovery and Circular Economy for Energy Storage Systems<br />
-              Interdisciplinary Program in Global Environmental Management
-            </p>
-
-            <div class="pi-bio-grid">
-              <div class="pi-bio-row">
-                <span class="pi-bio-label">Education</span>
-                <div class="pi-bio-text">
-                  Ph.D. in Environmental Studies, Yale University (Center for Industrial Ecology)<br />
-                  M.S. &amp; B.S. in Civil, Urban, and Geosystems Engineering, Seoul National University
-                </div>
-              </div>
-              <div class="pi-bio-row">
-                <span class="pi-bio-label">Career</span>
-                <div class="pi-bio-text">
-                  Former Associate / Assistant Professor, Korea University<br />
-                  Assistant Professor, Universidad de los Andes (Colombia)<br />
-                  Postdoctoral Associate, Yale University
-                </div>
-              </div>
-            </div>
-
-            <div class="pi-contact-row">
-              <a class="pi-contact-link" href="mailto:jy.park@snu.ac.kr">jy.park@snu.ac.kr</a>
-              <span>+82-2-880-7074</span>
-              <span>Building 35, Room 407</span>
-              <a class="pi-scholar-link" href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar &#8599;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         3. POSTDOCTORAL RESEARCHERS
-         ========================================================= -->
-    <section class="people-section" aria-label="Postdoctoral Researchers">
-      <div class="container">
-        <div class="section-heading">
-          <h2 class="section-title">Postdoctoral Researchers</h2>
-          <span class="section-title-kr">박사후연구원</span>
-        </div>
-
-        <div class="members-grid">
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img
-                class="portrait-img"
-                src="images/yooan.jpg"
-                alt="Yooan Kim"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">YK</span>
-                <span class="fallback-caption">images/yooan.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Yooan Kim</h3>
-                <span class="member-name-kr">김유안</span>
-              </div>
-              <p class="member-role">Postdoctoral Researcher</p>
-              <p class="member-research">Institute of Civil and Environmental Engineering (2025–Present)</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         4. PH.D. STUDENTS
-         ========================================================= -->
-    <section class="people-section" aria-label="Ph.D. Students">
-      <div class="container">
-        <div class="section-heading">
-          <h2 class="section-title">Ph.D. Students</h2>
-          <span class="section-title-kr">박사과정</span>
-        </div>
-
-        <div class="members-grid">
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/mubing.jpg" alt="Mubing Song" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">MS</span>
-                <span class="fallback-caption">images/mubing.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Mubing Song</h3>
-                <span class="member-name-kr">송무빙</span>
-              </div>
-              <p class="member-role">Ph.D. Candidate</p>
-              <p class="member-research">Multi-cycle life cycle assessment framework for circular economy</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/jieun.jpg" alt="Jieun Lim" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">JL</span>
-                <span class="fallback-caption">images/jieun.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Jieun Lim</h3>
-                <span class="member-name-kr">임지은</span>
-              </div>
-              <p class="member-role">Ph.D. Student</p>
-              <p class="member-research">High-resolution plastic flows, circular economy pathways, and nuclear LCA</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/chanung.jpg" alt="Chanung Kim" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">CK</span>
-                <span class="fallback-caption">images/chanung.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Chanung Kim</h3>
-                <span class="member-name-kr">김찬웅</span>
-              </div>
-              <p class="member-role">Ph.D. Student</p>
-              <p class="member-research">Sustainable engineering and industrial ecology</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/eunjin.jpg" alt="Eun-Jin Moon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">EM</span>
-                <span class="fallback-caption">images/eunjin.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Eun-Jin Moon</h3>
-                <span class="member-name-kr">문은진</span>
-              </div>
-              <p class="member-role">Ph.D. Student</p>
-              <p class="member-research">Mobile recycling systems for end-of-life photovoltaic panels using LCA and spatial MFA</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/yumi.jpg" alt="Yumi Park" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">YP</span>
-                <span class="fallback-caption">images/yumi.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Yumi Park</h3>
-                <span class="member-name-kr">박유미</span>
-              </div>
-              <p class="member-role">Ph.D. Student</p>
-              <p class="member-research">Structural path to decoupling economic growth and carbon reduction in Korea's construction industry</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         5. M.S. STUDENTS
-         ========================================================= -->
-    <section class="people-section" aria-label="M.S. Students">
-      <div class="container">
-        <div class="section-heading">
-          <h2 class="section-title">M.S. Students</h2>
-          <span class="section-title-kr">석사과정</span>
-        </div>
-
-        <div class="members-grid">
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/jaehyun.jpg" alt="Jaehyun Soh" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">JS</span>
-                <span class="fallback-caption">images/jaehyun.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Jaehyun Soh</h3>
-                <span class="member-name-kr">소재현</span>
-              </div>
-              <p class="member-role">M.S. Student</p>
-              <p class="member-research">Spatial mapping of in-use stock and recycling potentials of solar panels in Korea</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/gieun.jpg" alt="Gieun Lee" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">GL</span>
-                <span class="fallback-caption">images/gieun.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Gieun Lee</h3>
-                <span class="member-name-kr">이기은</span>
-              </div>
-              <p class="member-role">M.S. Student</p>
-              <p class="member-research">Carbon reduction potential through cascading wood use in Korea</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/hyungduck.jpg" alt="Hyungduck Kim" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">HK</span>
-                <span class="fallback-caption">images/hyungduck.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Hyungduck Kim</h3>
-                <span class="member-name-kr">김형덕</span>
-              </div>
-              <p class="member-role">M.S. Student</p>
-              <p class="member-research">Underground material stocks: buildings, subways, and water pipe networks</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/sungjun.jpg" alt="Sungjun Park" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">SP</span>
-                <span class="fallback-caption">images/sungjun.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Sungjun Park</h3>
-                <span class="member-name-kr">박성준</span>
-              </div>
-              <p class="member-role">M.S. Student</p>
-              <p class="member-research">Spatial mapping of Korea's non-residential building stock</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/songyi.jpg" alt="Songyi Lee" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">SL</span>
-                <span class="fallback-caption">images/songyi.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Songyi Lee</h3>
-                <span class="member-name-kr">이송이</span>
-              </div>
-              <p class="member-role">M.S. Student</p>
-              <p class="member-research">Dynamic material flow analysis for lithium-ion batteries</p>
-            </div>
-          </article>
-
-          <article class="member-card">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="images/mingi.jpg" alt="Mingi Kang" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="portrait-fallback">
-                <span class="fallback-initials">MK</span>
-                <span class="fallback-caption">images/mingi.jpg</span>
-              </div>
-            </div>
-            <div class="member-info">
-              <div class="member-name-row">
-                <h3 class="member-name-en">Mingi Kang</h3>
-                <span class="member-name-kr">강민기</span>
-              </div>
-              <p class="member-role">M.S. Student</p>
-              <p class="member-research">Evolution of road network and material stock in Korea</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         6. ALUMNI (Minimalist 2-Column Typographic List)
-         ========================================================= -->
-    <section class="people-section" aria-label="Alumni">
-      <div class="container">
-        <div class="section-heading">
-          <h2 class="section-title">Alumni</h2>
-          <span class="section-title-kr">동문</span>
-        </div>
-
-        <div class="alumni-grid">
-          <!-- Column 1 -->
-          <div>
-            <h3 class="alumni-group-title">Postdoctoral Fellow</h3>
-            <ul class="alumni-list" style="margin-bottom: 36px;">
-              <li class="alumni-item">
-                <span class="alumni-name">Yiseul Hong</span>
-                <span class="alumni-meta">BK Infrasphere Fellow, SNU (2024–2026)</span>
-              </li>
-            </ul>
-
-            <h3 class="alumni-group-title">M.S. Graduates — Seoul National University</h3>
-            <ul class="alumni-list" style="margin-bottom: 36px;">
-              <li class="alumni-item">
-                <span class="alumni-name">Hyoungwook Lim</span>
-                <span class="alumni-meta">2026</span>
-              </li>
-              <li class="alumni-item">
-                <span class="alumni-name">Jieun Lim</span>
-                <span class="alumni-meta">2025, continued to Ph.D.</span>
-              </li>
-            </ul>
-
-            <h3 class="alumni-group-title">Ph.D. Graduates — Korea University</h3>
-            <ul class="alumni-list">
-              <li class="alumni-item">
-                <span class="alumni-name">Mina Kim</span>
-                <span class="alumni-meta">2021</span>
-              </li>
-              <li class="alumni-item">
-                <span class="alumni-name">Surya Kumar Sapkota</span>
-                <span class="alumni-meta">2020</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Column 2 -->
-          <div>
-            <h3 class="alumni-group-title">M.S. Graduates — Korea University</h3>
-            <ul class="alumni-list">
-              <li class="alumni-item">
-                <span class="alumni-name">Yeonjin Lee</span>
-                <span class="alumni-meta">2021</span>
-              </li>
-              <li class="alumni-item">
-                <span class="alumni-name">Rowponti Pakpahan</span>
-                <span class="alumni-meta">2021</span>
-              </li>
-              <li class="alumni-item">
-                <span class="alumni-name">Yeonsu Park</span>
-                <span class="alumni-meta">2020</span>
-              </li>
-              <li class="alumni-item">
-                <span class="alumni-name">Sultonmurod Tukhtaev</span>
-                <span class="alumni-meta">2018</span>
-              </li>
-              <li class="alumni-item">
-                <span class="alumni-name">Munyphakdey Koet</span>
-                <span class="alumni-meta">2018</span>
-              </li>
-              <li class="alumni-item">
-                <span class="alumni-name">Alan Bakari Adamou</span>
-                <span class="alumni-meta">2018</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- =========================================================
-       7. UNIFIED 3-COLUMN FOOTER
-       ========================================================= -->
-  <footer>
+<!-- Lab Life & Conferences Gallery Section -->
+<section class="gallery-section" id="gallery">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-logo">circular systems lab<span>.</span></div>
-          <p class="footer-affil">
-            Department of Civil, Urban, and Environmental Engineering<br />
-            Seoul National University, Seoul, South Korea
-          </p>
+        <div class="section-header">
+            <div class="eyebrow">LAB LIFE &amp; CONFERENCES</div>
+            <h2 class="section-title">Seminars, Exchanges &amp; Presentations</h2>
+            <p class="section-desc">
+                Click the arrows or dots on each frame to browse multiple photos from an event, or click any photo to inspect it in full view.
+            </p>
         </div>
 
-        <div class="footer-links">
-          <h5>Navigation</h5>
-          <ul>
-            <li><a href="about.html">About</a></li>
-            <li><a href="people.html">People</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="publications.html">Publications</a></li>
-            <li><a href="explore.html">Explore</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links">
-          <h5>Affiliations</h5>
-          <ul>
-            <li><a href="https://www.snu.ac.kr" target="_blank" rel="noopener noreferrer">Seoul National University</a></li>
-            <li><a href="https://cee.snu.ac.kr" target="_blank" rel="noopener noreferrer">Civil &amp; Environmental Eng.</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 Circular Systems Lab. All Rights Reserved.</p>
-        <p style="font-size: 0.8rem; color: var(--text-secondary);">Designed with Research Excellence &amp; Systems Thinking</p>
-      </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
     </div>
-  </footer>
+</section>
 
-  <script>
-    function toggleMobileNav() {
-      const nav = document.getElementById('mobileNav');
-      const btn = document.getElementById('mobileToggle');
-      const isOpen = nav.classList.toggle('open');
-      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+<!-- Gallery Lightbox -->
+<div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="lightbox-inner">
+        <img id="lightboxImg" src="" alt="">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+</div>
+
+<style>
+    .gallery-section {
+        padding: 72px 0 88px;
+        border-top: 1px solid var(--border-color, #E5DFD7);
     }
-  </script>
-</body>
-</html>
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px 28px;
+        margin-top: 32px;
+    }
+
+    .gallery-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gallery-frame {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background-color: var(--white, #FFFFFF);
+        border: 1px solid var(--border-color, #E5DFD7);
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .gallery-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        cursor: zoom-in;
+        transition: transform 0.25s ease;
+    }
+
+    .gallery-frame img:hover {
+        transform: scale(1.02);
+    }
+
+    .gallery-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        text-align: center;
+        color: var(--text-secondary, #5C5852);
+        font-size: 0.82rem;
+        background-color: var(--bg-color, #FBF9F5);
+    }
+
+    .slide-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        background-color: rgba(31, 36, 33, 0.55);
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .gallery-frame:hover .slide-btn,
+    .slide-btn:focus-visible {
+        opacity: 1;
+    }
+
+    .slide-btn:hover {
+        background-color: var(--terracotta, #B85E38);
+    }
+
+    .slide-prev { left: 10px; }
+    .slide-next { right: 10px; }
+
+    .gallery-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin: 12px 0 10px;
+        min-height: 10px;
+    }
+
+    .gallery-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        border: none;
+        padding: 0;
+        background-color: #D2CBBF;
+        cursor: pointer;
+        transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gallery-dot.active {
+        background-color: var(--accent-green, #52796F);
+        transform: scale(1.2);
+    }
+
+    .gallery-title {
+        font-family: 'Pretendard', sans-serif;
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--text-primary, #1F2421);
+        line-height: 1.45;
+        margin-bottom: 4px;
+    }
+
+    .gallery-meta {
+        font-size: 0.84rem;
+        color: var(--text-secondary, #5C5852);
+        line-height: 1.45;
+    }
+
+    .gallery-award {
+        font-size: 0.82rem;
+        color: var(--terracotta, #B85E38);
+        margin-top: 6px;
+        line-height: 1.45;
+    }
+
+    /* Lightbox */
+    .gallery-lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(20, 23, 21, 0.86);
+        z-index: 500;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+    }
+
+    .gallery-lightbox.open {
+        display: flex;
+    }
+
+    .lightbox-inner {
+        max-width: 960px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .lightbox-inner img {
+        max-width: 100%;
+        max-height: 76vh;
+        border-radius: 6px;
+        object-fit: contain;
+        background-color: #FFFFFF;
+    }
+
+    .lightbox-caption {
+        color: #FBF9F5;
+        font-size: 0.92rem;
+        margin-top: 12px;
+    }
+
+    .lightbox-close {
+        position: fixed;
+        top: 22px;
+        right: 26px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #FFFFFF;
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+
+    @media (max-width: 992px) {
+        .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+        .gallery-grid { grid-template-columns: 1fr; }
+        .slide-btn { opacity: 1; }
+    }
+</style>
+
+<script>
+    const LAB_GALLERY_EVENTS = [
+        {
+            title: "Seminar : 30 Years of Sustainability Research: Environmental Engineering, Sustainable Cities, Industrial Ecology & Biophysical Economics (Prof. Chris Kennedy, University of Victoria)",
+            meta: "2026.01.22.",
+            award: "",
+            photos: [
+                "images/gallery/kennedy_2026_1.jpg",
+                "images/gallery/kennedy_2026_2.jpg"
+            ]
+        },
+        {
+            title: "Academic Exchange with Prof. Ki Pyung Kim (University of South Australia)",
+            meta: "2025.12.23.",
+            award: "",
+            photos: [
+                "images/gallery/kim_2025_1.jpg",
+                "images/gallery/kim_2025_2.jpg",
+                "images/gallery/kim_2025_3.jpg"
+            ]
+        },
+        {
+            title: "한국전과정평가학회 2025 동계 학술발표대회",
+            meta: "Busan, Korea, 2025.12.4. - 5.",
+            award: "",
+            photos: [
+                "images/gallery/kslca_2025_1.jpg",
+                "images/gallery/kslca_2025_2.jpg",
+                "images/gallery/kslca_2025_3.jpg",
+                "images/gallery/kslca_2025_4.jpg"
+            ]
+        },
+        {
+            title: "제 16회 적정기술 국제컨퍼런스 (과학기술 ODA 국제컨퍼런스 2025)",
+            meta: "Seoul, Korea, 2025.12.4.",
+            award: "Excellent Poster Presentation Award - 소재현 (석사과정)",
+            photos: [
+                "images/gallery/oda_2025_1.jpg",
+                "images/gallery/oda_2025_2.jpg",
+                "images/gallery/oda_2025_3.jpg"
+            ]
+        },
+        {
+            title: "2025 대한환경공학회 국내학술대회",
+            meta: "Jeju, Korea, 2025.11.19. - 21.",
+            award: "",
+            photos: [
+                "images/gallery/kswe_2025_1.jpg",
+                "images/gallery/kswe_2025_2.jpg"
+            ]
+        },
+        {
+            title: "2025년도 한국폐기물자원순환학회 추계학술대회",
+            meta: "Seoul, Korea, 2025.11.12. - 14.",
+            award: "우수발표논문상 - 소재현 (석사과정) (발표주제 : 동적 물질흐름분석 기반 국내 폐패널 발생량의 공간 명시적 평가)",
+            photos: [
+                "images/gallery/kswm_2025_1.jpg",
+                "images/gallery/kswm_2025_2.jpg"
+            ]
+        }
+    ];
+
+    (function renderGallery() {
+        const grid = document.getElementById("galleryGrid");
+        if (!grid) return;
+
+        LAB_GALLERY_EVENTS.forEach((evt, eventIdx) => {
+            const state = { index: 0 };
+            const card = document.createElement("article");
+            card.className = "gallery-card";
+
+            const frame = document.createElement("div");
+            frame.className = "gallery-frame";
+
+            const img = document.createElement("img");
+            img.alt = evt.title;
+            img.loading = "lazy";
+
+            const placeholder = document.createElement("div");
+            placeholder.className = "gallery-placeholder";
+            placeholder.style.display = "none";
+            placeholder.innerHTML = `<i class="fa-regular fa-image" style="font-size:1.4rem;margin-bottom:6px;"></i><span>Photo pending</span><code style="font-size:0.74rem;margin-top:4px;"></code>`;
+
+            const prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "slide-btn slide-prev";
+            prevBtn.setAttribute("aria-label", "Previous photo");
+            prevBtn.innerHTML = `<i class="fa-solid fa-chevron-left"></i>`;
+
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "slide-btn slide-next";
+            nextBtn.setAttribute("aria-label", "Next photo");
+            nextBtn.innerHTML = `<i class="fa-solid fa-chevron-right"></i>`;
+
+            const dotsWrap = document.createElement("div");
+            dotsWrap.className = "gallery-dots";
+
+            const dots = evt.photos.map((_, pIdx) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "gallery-dot" + (pIdx === 0 ? " active" : "");
+                dot.setAttribute("aria-label", `Photo ${pIdx + 1} of ${evt.photos.length}`);
+                dot.addEventListener("click", () => goTo(pIdx));
+                dotsWrap.appendChild(dot);
+                return dot;
+            });
+
+            function goTo(nextIdx) {
+                const total = evt.photos.length;
+                state.index = (nextIdx + total) % total;
+                const src = evt.photos[state.index];
+                placeholder.style.display = "none";
+                img.style.display = "block";
+                img.src = src;
+                dots.forEach((d, i) => d.classList.toggle("active", i === state.index));
+            }
+
+            img.addEventListener("error", () => {
+                img.style.display = "none";
+                placeholder.style.display = "flex";
+                placeholder.querySelector("code").textContent = evt.photos[state.index];
+            });
+
+            img.addEventListener("click", () => {
+                openLightbox(evt.photos[state.index], `${evt.title} — ${evt.meta}`);
+            });
+
+            prevBtn.addEventListener("click", (e) => { e.stopPropagation(); goTo(state.index - 1); });
+            nextBtn.addEventListener("click", (e) => { e.stopPropagation(); goTo(state.index + 1); });
+
+            frame.appendChild(img);
+            frame.appendChild(placeholder);
+            if (evt.photos.length > 1) {
+                frame.appendChild(prevBtn);
+                frame.appendChild(nextBtn);
+            }
+
+            const titleEl = document.createElement("div");
+            titleEl.className = "gallery-title";
+            titleEl.textContent = evt.title;
+
+            const metaEl = document.createElement("div");
+            metaEl.className = "gallery-meta";
+            metaEl.textContent = evt.meta;
+
+            card.appendChild(frame);
+            if (evt.photos.length > 1) card.appendChild(dotsWrap);
+            card.appendChild(titleEl);
+            card.appendChild(metaEl);
+
+            if (evt.award) {
+                const awardEl = document.createElement("div");
+                awardEl.className = "gallery-award";
+                awardEl.textContent = evt.award;
+                card.appendChild(awardEl);
+            }
+
+            grid.appendChild(card);
+            goTo(0);
+        });
+
+        const lightbox = document.getElementById("galleryLightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const lightboxCaption = document.getElementById("lightboxCaption");
+        const lightboxClose = document.getElementById("lightboxClose");
+
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightboxCaption.textContent = caption;
+            lightbox.classList.add("open");
+            lightbox.setAttribute("aria-hidden", "false");
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("open");
+            lightbox.setAttribute("aria-hidden", "true");
+        }
+
+        lightboxClose.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+    })();
+</script>
