@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research — circular systems lab.</title>
+
+  <!-- Fonts: Newsreader (Editorial Serif), Cabin (EN Sans), Pretendard (KR Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <style>
+    /* =========================================================
+       1. Design System Tokens — Warm Beige Editorial Minimalism
+       ========================================================= */
+    :root {
+      --bg: #FBF9F5;            /* Warm Beige */
+      --surface: #FFFFFF;       /* Pure White Frame */
+      --surface-soft: #F5F1EA;  /* Subtle Warm Tint */
+      --text-primary: #2C2926;  /* Deep Warm Charcoal */
+      --text-secondary: #6B6560;/* Muted Warm Gray */
+      --text-muted: #8C857E;    /* Light Muted Gray */
+      --accent: #B85E38;        /* Terracotta */
+      --accent-soft: #F7ECE6;   /* Soft Terracotta Tint */
+      --border: #E5DFD7;        /* Subtle Hairline Border */
+
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-en: 'Cabin', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-kr: 'Pretendard', 'Cabin', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --max-w: 1080px;
+      --header-h: 68px;
+      --radius: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-en);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================
+       2. Sticky Top Navigation Bar
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(251, 249, 245, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--header-h);
+      gap: 20px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-en);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-link {
+      position: relative;
+      font-family: var(--font-en);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 0;
+      transition: color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: transparent;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-link.active::after {
+      background: var(--accent);
+    }
+
+    /* Mobile Hamburger */
+    .hamburger-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 18px;
+      height: 1.8px;
+      background: var(--text-primary);
+      border-radius: 2px;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 8px 24px 18px;
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-nav-link:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav-link .m-en {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .mobile-nav-link .m-kr {
+      font-family: var(--font-kr);
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .mobile-nav-link.active .m-en {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       3. Page Hero Section
+       ========================================================= */
+    .page-hero {
+      padding: 56px 0 38px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.6vw, 2.95rem);
+      font-weight: 500;
+      line-height: 1.14;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle-kr {
+      font-family: var(--font-kr);
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 10px;
+    }
+
+    .hero-overview {
+      margin-top: 20px;
+      max-width: 720px;
+      font-family: var(--font-en);
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    /* =========================================================
+       4. Sticky Pillar Anchor Bar & Status Filter
+       ========================================================= */
+    .sticky-subnav {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 45;
+      background: rgba(251, 249, 245, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subnav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      min-height: 54px;
+      padding: 8px 0;
+    }
+
+    .pillar-anchors {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 26px;
+    }
+
+    .anchor-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      font-family: var(--font-en);
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 0;
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .anchor-link:hover {
+      color: var(--text-primary);
+    }
+
+    .anchor-num {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .status-filters {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .filter-btn {
+      position: relative;
+      font-family: var(--font-en);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 0;
+      transition: color 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .filter-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: transparent;
+      transition: background-color 0.2s ease;
+    }
+
+    .filter-btn.active::after {
+      background: var(--accent);
+    }
+
+    /* =========================================================
+       5. Research Pillars & Core Questions
+       ========================================================= */
+    .research-main {
+      padding: 20px 0 84px;
+    }
+
+    .pillar-section {
+      padding-top: 64px;
+      padding-bottom: 24px;
+      scroll-margin-top: 132px;
+    }
+
+    .pillar-section + .pillar-section {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    .pillar-header {
+      margin-bottom: 26px;
+    }
+
+    .pillar-num-label {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .pillar-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+      font-weight: 500;
+      line-height: 1.22;
+      color: var(--text-primary);
+    }
+
+    .pillar-subtitle-kr {
+      font-family: var(--font-kr);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Editorial Left-Border Quote Block for Research Questions (No Bullets) */
+    .questions-block {
+      margin-top: 22px;
+      padding-left: 20px;
+      border-left: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    .question-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.06rem;
+      line-height: 1.56;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================
+       6. Sub-Topics & 3-Column Study Grid
+       ========================================================= */
+    .subtopic-block {
+      margin-top: 48px;
+    }
+
+    .subtopic-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subtopic-title {
+      font-family: var(--font-en);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .subtopic-count {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .studies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px 28px;
+    }
+
+    .study-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 4:3 White Figure Frame (Zero Cropping) */
+    .figure-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .figure-frame:hover {
+      border-color: var(--accent);
+    }
+
+    .figure-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Subtle Zoom Cue on Hover */
+    .zoom-cue {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(251, 249, 245, 0.92);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .figure-frame:hover .zoom-cue {
+      opacity: 1;
+    }
+
+    /* Editorial Graceful Fallback Placeholder */
+    .figure-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .figure-placeholder svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--text-muted);
+      stroke-width: 1.3;
+      fill: none;
+      opacity: 0.7;
+    }
+
+    .placeholder-label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .placeholder-file {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      word-break: break-all;
+      max-width: 100%;
+      background: var(--surface-soft);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    /* Study Text Metadata */
+    .study-body {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .study-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .study-title {
+      font-family: var(--font-en);
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text-primary);
+    }
+
+    .study-authors {
+      font-family: var(--font-en);
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .study-journal {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.42;
+    }
+
+    .study-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status-badge {
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .status-badge.ongoing {
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    .status-badge.published {
+      color: var(--text-muted);
+    }
+
+    .paper-link {
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .paper-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .empty-state {
+      padding: 56px 0;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       7. Lightbox Modal
+       ========================================================= */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(32, 28, 25, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      max-height: 92vh;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-y: auto;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lightbox-figure {
+      width: 100%;
+      min-height: 280px;
+      max-height: 58vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .lightbox-figure img {
+      max-width: 100%;
+      max-height: 52vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--text-primary);
+      padding-right: 32px;
+    }
+
+    .lightbox-authors {
+      font-family: var(--font-en);
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .lightbox-journal {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .lightbox-actions {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .lightbox-paper-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      transition: background-color 0.18s ease;
+    }
+
+    .lightbox-paper-btn:hover {
+      background: var(--accent);
+    }
+
+    /* =========================================================
+       8. Minimal Editorial Footer
+       ========================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 56px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-en);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .footer-dept {
+      font-family: var(--font-en);
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer-copy {
+      font-family: var(--font-en);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       9. Responsive Breakpoints
+       ========================================================= */
+    @media (max-width: 960px) {
+      .studies-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 24px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-desktop {
+        display: none;
+      }
+
+      .hamburger-btn {
+        display: inline-flex;
+      }
+
+      .page-hero {
+        padding: 40px 0 28px;
+      }
+
+      .pillar-section {
+        padding-top: 44px;
+        scroll-margin-top: 168px;
+      }
+
+      .lightbox-dialog {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .studies-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .subnav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 0;
+      }
+
+      .pillar-anchors {
+        gap: 6px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STICKY TOP NAVIGATION (Exact Requested Order)
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html">circular systems lab.</a>
+
+      <ul class="nav-desktop" role="navigation" aria-label="Main navigation">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+        <li><a class="nav-link" href="people.html">People</a></li>
+        <li><a class="nav-link active" href="research.html" aria-current="page">Research</a></li>
+        <li><a class="nav-link" href="publications.html">Publications</a></li>
+        <li><a class="nav-link" href="explore.html">Explore</a></li>
+        <li><a class="nav-link" href="join.html">Join</a></li>
+      </ul>
+
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileNav()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a class="mobile-nav-link" href="index.html"><span class="m-en">Home</span><span class="m-kr">홈</span></a>
+      <a class="mobile-nav-link" href="about.html"><span class="m-en">About</span><span class="m-kr">연구실 소개</span></a>
+      <a class="mobile-nav-link" href="people.html"><span class="m-en">People</span><span class="m-kr">구성원</span></a>
+      <a class="mobile-nav-link active" href="research.html" aria-current="page"><span class="m-en">Research</span><span class="m-kr">연구 주제</span></a>
+      <a class="mobile-nav-link" href="publications.html"><span class="m-en">Publications</span><span class="m-kr">논문 및 성과</span></a>
+      <a class="mobile-nav-link" href="explore.html"><span class="m-en">Explore</span><span class="m-kr">데이터 탐색</span></a>
+      <a class="mobile-nav-link" href="join.html"><span class="m-en">Join</span><span class="m-kr">모집 및 협력</span></a>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       PAGE HERO
+       ========================================================= -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Research</span>
+      <h1 class="hero-title">Systems, Flows &amp; Circularity</h1>
+      <p class="hero-subtitle-kr">물질 흐름 분석과 전과정 평가를 통한 순환경제 시스템 연구</p>
+      <p class="hero-overview">
+        We model physical resource flows (MFA) and evaluate life-cycle environmental impacts (LCA) across products, industries, cities, and nations to inform evidence-based pathways toward a circular, low-carbon future.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STICKY PILLAR ANCHOR BAR & STATUS FILTER
+       ========================================================= -->
+  <div class="sticky-subnav" aria-label="Research navigation and filter">
+    <div class="container subnav-inner">
+      <nav class="pillar-anchors" aria-label="Research pillars">
+        <a class="anchor-link" href="#pillar-01">
+          <span class="anchor-num">01</span>
+          <span>Resource Flows</span>
+        </a>
+        <a class="anchor-link" href="#pillar-02">
+          <span class="anchor-num">02</span>
+          <span>Sustainability Assessment</span>
+        </a>
+        <a class="anchor-link" href="#pillar-03">
+          <span class="anchor-num">03</span>
+          <span>Resource Management</span>
+        </a>
+      </nav>
+
+      <div class="status-filters" role="tablist" aria-label="Filter studies by status">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="published" role="tab" aria-selected="false">Published</button>
+        <button class="filter-btn" data-filter="ongoing" role="tab" aria-selected="false">Ongoing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DYNAMIC RESEARCH CONTENT ROOT
+       ========================================================= -->
+  <main class="container research-main" id="researchRoot"></main>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL
+       ========================================================= -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-dialog" id="lightboxDialog">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close figure preview">&times;</button>
+      <div class="lightbox-figure" id="lightboxFigure"></div>
+      <div class="lightbox-meta">
+        <span class="study-tag" id="lightboxTag" style="display:none;"></span>
+        <h2 class="lightbox-title" id="lightboxTitle"></h2>
+        <p class="lightbox-authors" id="lightboxAuthors"></p>
+        <p class="lightbox-journal" id="lightboxJournal"></p>
+        <div class="lightbox-actions">
+          <span class="status-badge" id="lightboxStatus"></span>
+          <a class="lightbox-paper-btn" id="lightboxPaperLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Paper &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MINIMAL FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">circular systems lab.</div>
+        <p class="footer-dept">Department of Civil and Environmental Engineering, Seoul National University</p>
+      </div>
+      <p class="footer-copy">&copy; circular systems lab.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       RESEARCH DATA (3 Pillars, 11 Sub-topics, 39 Studies)
+       To add figures: upload PNG/JPG files to `images/research/` matching `img`
+       To add direct DOI links: add `url: "https://doi.org/..."` to any study
+       ========================================================================= */
+    const RESEARCH_DATA = [
+      {
+        id: "pillar-01",
+        number: "01",
+        title: "Multilevel Systems Analysis of Resource Flows",
+        subtitleKr: "다층적 자원 흐름 시스템 분석",
+        questions: [
+          "How much and in what forms do our industrial systems, cities, and countries consume physical resources such as water, plastics, metals, and non-metallic minerals, across all life-cycle stages from extraction to end-of-life?",
+          "How efficient are our production and consumption systems in using these physical resources? Where are the problem hotspots, and to what extent can resource efficiency be improved through alternative options?"
+        ],
+        subtopics: [
+          {
+            title: "Built Environment",
+            studies: [
+              {
+                title: "Underground material stocks: buildings, subways, and water pipe networks",
+                authors: "Kim, H.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/be_kim_underground.png"
+              },
+              {
+                title: "Spatial mapping of Korea's non-residential building stock",
+                authors: "Park, S.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/be_park_nonres.png"
+              },
+              {
+                title: "Material flows and embodied carbon across Korea's demographic transition: A 90-year assessment of residential buildings, 1962–2050",
+                authors: "Lim et al.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/be_lim_demographic.png"
+              },
+              {
+                title: "Building-level high-resolution mapping of Korea's housing stock",
+                authors: "Seo et al.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/be_seo_housing.png"
+              },
+              {
+                title: "Material intensity and embodied carbon of Korea's residential buildings over four decades",
+                authors: "Moon et al., 2025",
+                status: "published",
+                journal: "Resources, Conservation and Recycling 218: 108228",
+                img: "images/research/be_moon_2025.png"
+              },
+              {
+                title: "Mapping lifecycle building material embodied carbon emissions for Beijing-Tianjin-Hebei urban agglomeration",
+                authors: "Zheng et al., 2025",
+                status: "published",
+                journal: "Sustainable Cities and Society 119: 106058 (with Wuhan University)",
+                img: "images/research/be_zheng_2025.png"
+              }
+            ]
+          },
+          {
+            title: "Plastics",
+            studies: [
+              {
+                title: "Quantifying high-resolution plastic flows and pathways to a circular economy in South Korea from 1962 to 2050",
+                authors: "Lim, J., 2025",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/pl_lim_2025.png"
+              },
+              {
+                title: "Dynamic plastics flow analysis for Korea between 1982–2020",
+                authors: "Park et al., 2023",
+                status: "published",
+                journal: "Journal of Korean Society for Environmental Engineers 45(3): 127–137",
+                img: "images/research/pl_park_2023.png"
+              },
+              {
+                title: "Plastics flow analysis for Korea, 2017–2019",
+                authors: "Jang et al., 2022",
+                status: "published",
+                journal: "Journal of Korea Society of Waste Management 39(3): 194–206",
+                img: "images/research/pl_jang_2022.png"
+              }
+            ]
+          },
+          {
+            title: "Waste",
+            studies: [
+              {
+                tag: "Waste Batteries",
+                title: "Estimating end-of-life electric vehicle battery flows and key battery element recovery potential in Korea",
+                authors: "Lee, S.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/wa_lee_batteries.png"
+              },
+              {
+                tag: "Waste Solar Panel",
+                title: "When and how to expand PV recycling capacity in South Korea: A spatially explicit dynamic MFA based facility-level cost-benefit analysis",
+                authors: "Soh et al.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/wa_soh_solar.png"
+              },
+              {
+                tag: "Waste Plastics",
+                title: "Allocation of plastic waste across competing recycling technologies determines system-level decarbonization and circularity potential",
+                authors: "Lim et al.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/wa_lim_plastics.png"
+              }
+            ]
+          },
+          {
+            title: "Water Systems",
+            studies: [
+              {
+                title: "Evaluating temporal dynamics of water-related carbon emissions over a decade in Korea",
+                authors: "Hong and Park",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/ws_hong_temporal.png"
+              },
+              {
+                title: "Exploring circular water options for a water-stressed city: Water metabolism analysis for Paju City, South Korea",
+                authors: "Hong and Park, 2023",
+                status: "published",
+                journal: "Journal Article",
+                img: "images/research/ws_hong_2023.png"
+              },
+              {
+                title: "Evaluating urban water management using a water metabolism framework: A comparative analysis of three regions of Korea",
+                authors: "Jeong and Park, 2020",
+                status: "published",
+                journal: "Resources, Conservation and Recycling 155: 104597",
+                img: "images/research/ws_jeong_2020.png"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pillar-02",
+        number: "02",
+        title: "Sustainability Assessment and Indicators",
+        subtitleKr: "지속가능성 평가 및 지표 개발",
+        questions: [
+          "How could we assess sustainability of a technology, product, industrial system, and/or activity from holistic systems and life-cycle perspectives? What would be the sustainability effect of alternative strategies?",
+          "What metrics and indicators would be useful for sustainability assessment in a specific context?"
+        ],
+        subtopics: [
+          {
+            title: "Life Cycle Assessment",
+            studies: [
+              {
+                title: "Multi-cycle assessment reveals crossover dynamics in chemical recycling benefits",
+                authors: "Song et al.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/lca_song_multicycle.png"
+              },
+              {
+                title: "System boundary definitions, not technology, drive cross-national differences in nuclear life cycle carbon emission factors",
+                authors: "Lim et al.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/lca_lim_nuclear.png"
+              },
+              {
+                title: "Life cycle assessment-guided process innovation for electrochemical lithium extraction: Insights from laboratory-scale experiments",
+                authors: "Song et al., 2026",
+                status: "published",
+                journal: "Resources, Conservation and Recycling 229: 108866",
+                img: "images/research/lca_song_2026.png"
+              },
+              {
+                title: "Evaluating localism in the management of post-consumer plastic bottles in Honolulu Hawaii: Perspectives from industrial ecology and political ecology",
+                authors: "Park and Gupta, 2015",
+                status: "published",
+                journal: "Journal of Environmental Management 154: 299–306",
+                img: "images/research/lca_park_2015.png"
+              }
+            ]
+          },
+          {
+            title: "Biogenic Carbon Accounting",
+            studies: [
+              {
+                title: "Carbon mitigation potential of wood circular economy in Korea: integrating MFA and dynamic LCA",
+                authors: "Lee, G.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/bio_lee_wood.png"
+              },
+              {
+                title: "Climate benefit of timber building compared to reinforced concrete alternative: Impact of biogenic carbon modeling methods",
+                authors: "Lim et al., 2025",
+                status: "published",
+                journal: "Journal of Cleaner Production 524: 146485",
+                img: "images/research/bio_lim_2025.png"
+              }
+            ]
+          },
+          {
+            title: "Water-Energy-Carbon Nexus",
+            studies: [
+              {
+                title: "Beyond Efficiency: Overcoming Carbon Lock-in in Urban Water Systems through System-Wide Decarbonization",
+                authors: "Hong et al.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/wec_hong_lockin.png"
+              },
+              {
+                title: "Greenhouse gas emissions of an urban water system in Korea: A case study of Paju city",
+                authors: "Hong and Park, 2023",
+                status: "published",
+                journal: "Journal of Korean Society of Environmental Engineers 45(8): 357–370",
+                img: "images/research/wec_hong_2023a.png"
+              },
+              {
+                title: "Trade-offs between water security and energy use: Lifecycle energy of water supply options in Paju, Korea",
+                authors: "Hong et al., 2023",
+                status: "published",
+                journal: "Journal of Cleaner Production 423: 138601",
+                img: "images/research/wec_hong_2023b.png"
+              }
+            ]
+          },
+          {
+            title: "Environmentally-Extended Input-Output Analysis",
+            studies: [
+              {
+                title: "Path-level carbon-value imbalance in the global iron and steel sector",
+                authors: "Park, Y.",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/eeio_park_steel.png"
+              },
+              {
+                title: "Analyzing economy-wide waste generation using Korea's waste input-output table (with KEI)",
+                authors: "CSL & KEI",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/eeio_kei_waste.png"
+              }
+            ]
+          },
+          {
+            title: "Reuse Potential Indicator",
+            studies: [
+              {
+                title: "Quantifying the system-wide recovery potential of waste in the global paper life cycle",
+                authors: "Van Ewijk et al., 2018",
+                status: "published",
+                journal: "Resources, Conservation and Recycling 134: 48–60",
+                img: "images/research/rpi_vanewijk_2018.png"
+              },
+              {
+                title: "Establishing and testing the \"reuse potential\" indicator for managing waste as resources",
+                authors: "Park and Chertow, 2014",
+                status: "published",
+                journal: "Journal of Environmental Management 137: 45–53",
+                img: "images/research/rpi_park_2014.png"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "pillar-03",
+        number: "03",
+        title: "Interdisciplinary Understanding of Resource Management",
+        subtitleKr: "자원 관리의 학제적 이해와 산업 공생",
+        questions: [
+          "What influences and governs material flows? What are the consequences of different options for resource management?",
+          "How can we promote changes toward more efficient and circular material flows?"
+        ],
+        subtopics: [
+          {
+            title: "Finance, Gender, Governance & Influencing Factors",
+            studies: [
+              {
+                tag: "Finance",
+                title: "Mapping public investment in circular economy: a taxonomy-based analysis of Korea's public budgets",
+                authors: "Hong and Park, 2025",
+                status: "published",
+                journal: "Journal of Cleaner Production 533: 147054",
+                img: "images/research/rm_hong_2025.png"
+              },
+              {
+                tag: "Gender",
+                title: "Identifying gender issues along the plastic value chain and circular economy: the case study of Korea (supported by GISTeR)",
+                authors: "CSL Research Team",
+                status: "ongoing",
+                journal: "",
+                img: "images/research/rm_gender_plastic.png"
+              },
+              {
+                tag: "Governance",
+                title: "Challenges in implementing the extended producer responsibility in an emerging economy: The end-of-life tire management in Colombia",
+                authors: "Park et al., 2018",
+                status: "published",
+                journal: "Journal of Cleaner Production 189: 754–762",
+                img: "images/research/rm_park_2018.png"
+              },
+              {
+                tag: "Influencing Factors",
+                title: "The evolution of waste into a resource: Examining innovation in technologies reusing coal combustion by-products using patent data",
+                authors: "Park, J., 2014",
+                status: "published",
+                journal: "Research Policy 43(10): 1816–1826",
+                img: "images/research/rm_park_2014a.png"
+              },
+              {
+                tag: "Influencing Factors",
+                title: "Assessing determinants of industrial waste reuse: The case of coal ash in the United States",
+                authors: "Park, J., 2014",
+                status: "published",
+                journal: "Resources, Conservation and Recycling 92: 116–127",
+                img: "images/research/rm_park_2014b.png"
+              }
+            ]
+          },
+          {
+            title: "Inter-Firm Resource Sharing and Eco-Industrial Development",
+            studies: [
+              {
+                title: "Assessment of a critical mineral recycling network: A case study on nickel recovery from production waste in Korean eco-industrial parks",
+                authors: "Jung et al., 2025",
+                status: "published",
+                journal: "Journal of Industrial Ecology 29(4): 1197–1207",
+                img: "images/research/eip_jung_2025.png"
+              },
+              {
+                title: "Tracking the diffusion of industrial symbiosis scholarship using bibliometrics",
+                authors: "Chertow et al., 2021",
+                status: "published",
+                journal: "Journal of Industrial Ecology 25(4): 913–931",
+                img: "images/research/eip_chertow_2021.png"
+              },
+              {
+                title: "Scaling-up of industrial symbiosis in the Korean National Eco-Industrial Park Program: Examining its evolution over the 10 years between 2005–2014",
+                authors: "Park et al., 2019",
+                status: "published",
+                journal: "Journal of Industrial Ecology 23(1): 197–207",
+                img: "images/research/eip_park_2019.png"
+              },
+              {
+                title: "Facilitating business collaborations for industrial symbiosis: The pilot experience of the sustainable industrial network program in Colombia",
+                authors: "Park et al., 2018",
+                status: "published",
+                journal: "Sustainability 10(10): 3637",
+                img: "images/research/eip_park_2018.png"
+              },
+              {
+                title: "Industrial symbiosis dynamics and the problem of equivalence: Proposal for a comparative framework",
+                authors: "Boons et al., 2017",
+                status: "published",
+                journal: "Journal of Industrial Ecology 21(4): 938–952",
+                img: "images/research/eip_boons_2017.png"
+              },
+              {
+                title: "Securing a competitive advantage through industrial symbiosis development",
+                authors: "Park and Park, 2014",
+                status: "published",
+                journal: "Journal of Industrial Ecology 18(5): 677–683",
+                img: "images/research/eip_park_2014.png"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       HELPER UTILITIES
+       ========================================================================= */
+    let currentFilter = "all";
+    const studyRegistry = new Map();
+
+    function getPaperUrl(study) {
+      if (study.url && study.url.trim() !== "") return study.url;
+      return `https://scholar.google.com/scholar?q=${encodeURIComponent(study.title)}`;
+    }
+
+    function createPlaceholderHTML(imgPath) {
+      return `
+        <div class="figure-placeholder">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M3 16l5-5 4 4 3-3 6 6"></path>
+            <circle cx="8.5" cy="8.5" r="1.3"></circle>
+          </svg>
+          <span class="placeholder-label">Figure Pending</span>
+          <span class="placeholder-file">${imgPath}</span>
+        </div>
+      `;
+    }
+
+    window.handleImgError = function (imgEl, imgPath) {
+      const frame = imgEl.closest(".figure-frame, .lightbox-figure");
+      if (!frame) return;
+      imgEl.remove();
+      const zoomCue = frame.querySelector(".zoom-cue");
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = createPlaceholderHTML(imgPath);
+      frame.insertBefore(wrapper.firstElementChild, zoomCue || null);
+    };
+
+    /* =========================================================================
+       RENDER RESEARCH PAGE
+       ========================================================================= */
+    function renderResearch(filter) {
+      const root = document.getElementById("researchRoot");
+      studyRegistry.clear();
+      let html = "";
+      let totalMatched = 0;
+      let studyIdx = 0;
+
+      RESEARCH_DATA.forEach((pillar) => {
+        let subtopicsHtml = "";
+
+        pillar.subtopics.forEach((sub) => {
+          const filtered = sub.studies.filter((s) =>
+            filter === "all" ? true : s.status === filter
+          );
+          if (filtered.length === 0) return;
+
+          totalMatched += filtered.length;
+
+          const cardsHtml = filtered.map((study) => {
+            const key = `study-${studyIdx++}`;
+            studyRegistry.set(key, study);
+            const isPublished = study.status === "published";
+            const statusLabel = isPublished ? "Published" : "Ongoing";
+
+            return `
+              <article class="study-card">
+                <div class="figure-frame" role="button" tabindex="0" aria-label="Enlarge figure for ${study.title.replace(/"/g, '&quot;')}" onclick="openLightbox('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${key}');}">
+                  <img src="${study.img}" alt="${study.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleImgError(this, '${study.img}')" />
+                  <span class="zoom-cue">Expand</span>
+                </div>
+
+                <div class="study-body">
+                  ${study.tag ? `<span class="study-tag">${study.tag}</span>` : ""}
+                  <h3 class="study-title">${study.title}</h3>
+                  <p class="study-authors">${study.authors}</p>
+                  ${study.journal ? `<p class="study-journal">${study.journal}</p>` : ""}
+
+                  <div class="study-footer">
+                    <span class="status-badge ${study.status}">${statusLabel}</span>
+                    ${isPublished ? `<a class="paper-link" href="${getPaperUrl(study)}" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>` : ""}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("");
+
+          subtopicsHtml += `
+            <div class="subtopic-block">
+              <div class="subtopic-header">
+                <h3 class="subtopic-title">${sub.title}</h3>
+                <span class="subtopic-count">${filtered.length} ${filtered.length === 1 ? "study" : "studies"}</span>
+              </div>
+              <div class="studies-grid">
+                ${cardsHtml}
+              </div>
+            </div>
+          `;
+        });
+
+        if (subtopicsHtml !== "") {
+          const questionsHtml = pillar.questions
+            .map((q) => `<p class="question-text">${q}</p>`)
+            .join("");
+
+          html += `
+            <section class="pillar-section" id="${pillar.id}">
+              <header class="pillar-header">
+                <span class="pillar-num-label">Pillar ${pillar.number}</span>
+                <h2 class="pillar-title">${pillar.title}</h2>
+                <p class="pillar-subtitle-kr">${pillar.subtitleKr}</p>
+                <div class="questions-block">
+                  ${questionsHtml}
+                </div>
+              </header>
+              ${subtopicsHtml}
+            </section>
+          `;
+        }
+      });
+
+      if (totalMatched === 0) {
+        root.innerHTML = `<div class="empty-state">No studies match the selected filter.</div>`;
+      } else {
+        root.innerHTML = html;
+      }
+    }
+
+    /* =========================================================================
+       FILTER CONTROLS
+       ========================================================================= */
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          const active = b.dataset.filter === currentFilter;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderResearch(currentFilter);
+      });
+    });
+
+    /* =========================================================================
+       LIGHTBOX MODAL CONTROLS
+       ========================================================================= */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxFigure = document.getElementById("lightboxFigure");
+    const lightboxTag = document.getElementById("lightboxTag");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxAuthors = document.getElementById("lightboxAuthors");
+    const lightboxJournal = document.getElementById("lightboxJournal");
+    const lightboxStatus = document.getElementById("lightboxStatus");
+    const lightboxPaperLink = document.getElementById("lightboxPaperLink");
+
+    window.openLightbox = function (key) {
+      const study = studyRegistry.get(key);
+      if (!study) return;
+
+      lightboxFigure.innerHTML = `<img src="${study.img}" alt="${study.title.replace(/"/g, '&quot;')}" onerror="handleImgError(this, '${study.img}')" />`;
+
+      if (study.tag) {
+        lightboxTag.textContent = study.tag;
+        lightboxTag.style.display = "inline-block";
+      } else {
+        lightboxTag.style.display = "none";
+      }
+
+      lightboxTitle.textContent = study.title;
+      lightboxAuthors.textContent = study.authors;
+      lightboxJournal.textContent = study.journal || "";
+      lightboxJournal.style.display = study.journal ? "block" : "none";
+
+      const isPublished = study.status === "published";
+      lightboxStatus.textContent = isPublished ? "Published" : "Ongoing";
+      lightboxStatus.className = `status-badge ${study.status}`;
+
+      if (isPublished) {
+        lightboxPaperLink.href = getPaperUrl(study);
+        lightboxPaperLink.style.display = "inline-flex";
+      } else {
+        lightboxPaperLink.style.display = "none";
+      }
+
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+
+    /* =========================================================================
+       MOBILE NAVIGATION
+       ========================================================================= */
+    function toggleMobileNav() {
+      const nav = document.getElementById("mobileNav");
+      const btn = document.getElementById("hamburgerBtn");
+      const isOpen = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    window.onload = function () {
+      renderResearch("all");
+    };
+  </script>
+</body>
+</html>
