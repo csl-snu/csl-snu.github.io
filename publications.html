@@ -8,7 +8,7 @@
   <!-- Fonts: Newsreader (Editorial Serif), Cabin (EN Sans), Pretendard (KR Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
 
   <style>
@@ -17,9 +17,10 @@
        ========================================================= */
     :root {
       --bg: #FBF9F5;            /* Warm Beige */
-      --text-primary: #1E1C1A;  /* Deep Charcoal */
-      --text-secondary: #5E5954;/* Warm Gray */
-      --text-muted: #8C857E;    /* Muted Stone */
+      --surface: #FFFFFF;       /* Subtle White for Chips/Inputs */
+      --text-primary: #1E1D1B;  /* Deep Charcoal */
+      --text-secondary: #5A5650;/* Warm Gray */
+      --text-muted: #8A847C;    /* Muted Stone */
       --accent: #B85E38;        /* Terracotta */
       --border: #E5DFD7;        /* Hairline Divider */
 
@@ -27,7 +28,7 @@
       --font-en: 'Cabin', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-kr: 'Pretendard', 'Cabin', -apple-system, BlinkMacSystemFont, sans-serif;
 
-      --max-w: 1040px;
+      --max-w: 960px;
       --header-h: 68px;
     }
 
@@ -72,234 +73,13 @@
     }
 
     /* =========================================================
-       2. Sticky Top Navigation (5-Item Structure)
-       ========================================================= */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(251, 249, 245, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: var(--header-h);
-      gap: 20px;
-    }
-
-    .brand-logo {
-      font-family: var(--font-en);
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      transition: color 0.18s ease;
-    }
-
-    .brand-logo:hover {
-      color: var(--accent);
-    }
-
-    .nav-desktop {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-link {
-      position: relative;
-      font-family: var(--font-en);
-      font-size: 0.96rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 6px 0;
-      transition: color 0.18s ease;
-    }
-
-    .nav-link:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-link.active {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 2px;
-      background: transparent;
-      transition: background-color 0.2s ease;
-    }
-
-    .nav-link.active::after {
-      background: var(--accent);
-    }
-
-    /* Mobile Hamburger */
-    .hamburger-btn {
-      display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .hamburger-btn span {
-      display: block;
-      width: 18px;
-      height: 1.6px;
-      background: var(--text-primary);
-      border-radius: 2px;
-    }
-
-    .mobile-nav {
-      display: none;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      padding: 8px 24px 18px;
-    }
-
-    .mobile-nav.open {
-      display: block;
-    }
-
-    .mobile-nav-link {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      width: 100%;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .mobile-nav-link:last-child {
-      border-bottom: none;
-    }
-
-    .mobile-nav-link .m-en {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .mobile-nav-link .m-kr {
-      font-family: var(--font-kr);
-      font-size: 14.5px;
-      color: var(--text-secondary);
-    }
-
-    .mobile-nav-link.active .m-en {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* =========================================================
-       3. Page Header
-       ========================================================= */
-    .page-hero {
-      padding: 58px 0 40px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .hero-heading-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px 24px;
-    }
-
-    .title-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px 18px;
-    }
-
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(2.2rem, 4.6vw, 3rem);
-      font-weight: 500;
-      line-height: 1.12;
-      color: var(--text-primary);
-    }
-
-    .hero-subtitle-kr {
-      font-family: var(--font-kr);
-      font-size: 1.08rem;
-      font-weight: 400;
-      color: var(--text-secondary);
-    }
-
-    .scholar-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--font-en);
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: var(--accent);
-      border-bottom: 1px solid transparent;
-      padding-bottom: 2px;
-      transition: border-color 0.18s ease, opacity 0.18s ease;
-    }
-
-    .scholar-link:hover {
-      border-bottom-color: var(--accent);
-    }
-
-    .hero-intro {
-      margin-top: 20px;
-      max-width: 740px;
-    }
-
-    .hero-intro-en {
-      font-family: var(--font-en);
-      font-size: 16px;
-      color: var(--text-secondary);
-      line-height: 1.58;
-    }
-
-    .hero-intro-kr {
-      font-family: var(--font-kr);
-      font-size: 15px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-top: 4px;
-    }
-
-    /* =========================================================
        4. Sticky Filter & Search Bar
        ========================================================= */
     .filter-bar {
       position: sticky;
       top: var(--header-h);
       z-index: 45;
-      background: rgba(251, 249, 245, 0.95);
+      background: rgba(251, 249, 245, 0.96);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
@@ -308,19 +88,24 @@
 
     .filter-bar-inner {
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px 0 14px;
+    }
+
+    .filter-top-row {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px 28px;
-      min-height: 56px;
-      padding: 8px 0;
+      gap: 12px 24px;
     }
 
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 24px;
+      gap: 8px 24px;
     }
 
     .filter-tab {
@@ -329,7 +114,7 @@
       font-size: 0.94rem;
       font-weight: 500;
       color: var(--text-muted);
-      padding: 8px 0;
+      padding: 6px 0;
       transition: color 0.18s ease;
       white-space: nowrap;
     }
@@ -358,12 +143,44 @@
       background: var(--accent);
     }
 
+    /* Topic Filter Chips Row */
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-chip {
+      font-family: var(--font-en);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .topic-chip:hover {
+      border-color: var(--text-muted);
+      color: var(--text-primary);
+    }
+
+    .topic-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
     /* Minimalist Search Input (Bottom Border Only) */
     .search-wrap {
       position: relative;
       display: flex;
       align-items: center;
-      width: 240px;
+      width: 260px;
       max-width: 100%;
     }
 
@@ -412,80 +229,72 @@
     }
 
     /* =========================================================
-       5. Publications Editorial Archive (No Numbering)
+       5. Continuous Reverse-Chronological Publications List
        ========================================================= */
     .publications-main {
-      padding: 44px 0 76px;
+      padding: 36px 0 80px;
     }
 
-    .year-group {
-      display: grid;
-      grid-template-columns: 124px 1fr;
-      gap: 0 36px;
-      padding: 36px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .year-group:first-child {
-      padding-top: 8px;
-    }
-
-    .year-group:last-child {
-      border-bottom: none;
-    }
-
-    .year-col {
-      position: relative;
-    }
-
-    .year-heading {
-      position: sticky;
-      top: 142px;
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      font-weight: 400;
-      line-height: 1.1;
-      color: var(--text-secondary);
-    }
-
-    .year-list {
+    .pub-list {
       display: flex;
       flex-direction: column;
     }
 
     .pub-item {
-      padding: 22px 0;
+      padding: 26px 0;
       border-bottom: 1px solid var(--border);
     }
 
     .pub-item:first-child {
-      padding-top: 2px;
+      padding-top: 8px;
     }
 
     .pub-item:last-child {
-      padding-bottom: 4px;
       border-bottom: none;
     }
 
+    .pub-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-bottom: 8px;
+    }
+
     .pub-category {
-      display: inline-block;
       font-family: var(--font-en);
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 6px;
     }
 
     .pub-category.cat-report {
       color: var(--text-muted);
     }
 
+    .pub-topic-tag {
+      font-family: var(--font-en);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pub-topic-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .pub-title {
       font-family: var(--font-en);
-      font-size: 17.5px;
-      font-weight: 500;
+      font-size: 1.1rem;
+      font-weight: 600;
       line-height: 1.45;
       color: var(--text-primary);
     }
@@ -517,13 +326,13 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px 20px;
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .pub-venue-wrap {
       font-family: var(--font-en);
       font-size: 14.5px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
@@ -531,11 +340,14 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-size: 15.5px;
-      color: var(--text-primary);
+      color: var(--text-secondary);
     }
 
     .pub-details {
-      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .pub-year {
       margin-left: 6px;
     }
 
@@ -555,8 +367,8 @@
     }
 
     .archive-footnote {
-      margin-top: 40px;
-      padding-top: 20px;
+      margin-top: 36px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       font-family: var(--font-en);
       font-size: 13.5px;
@@ -566,10 +378,31 @@
     .empty-state {
       padding: 72px 0;
       text-align: center;
+    }
+
+    .empty-state-text {
       font-family: var(--font-serif);
       font-style: italic;
       font-size: 1.15rem;
       color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .reset-btn {
+      font-family: var(--font-en);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 7px 18px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
     }
 
     /* =========================================================
@@ -602,10 +435,14 @@
       color: var(--text-secondary);
     }
 
-    .footer-copy {
+    .footer-contact {
       font-family: var(--font-en);
       font-size: 14px;
       color: var(--text-muted);
+    }
+
+    .footer-contact a:hover {
+      color: var(--accent);
     }
 
     /* =========================================================
@@ -623,25 +460,13 @@
       .page-hero {
         padding: 40px 0 30px;
       }
-
-      .year-group {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 28px 0;
-      }
-
-      .year-heading {
-        position: static;
-        font-size: 1.65rem;
-      }
     }
 
     @media (max-width: 600px) {
-      .filter-bar-inner {
+      .filter-top-row {
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
-        padding: 10px 0 14px;
       }
 
       .filter-tabs {
@@ -657,7 +482,7 @@
 <body>
 
   <!-- =========================================================
-       STICKY TOP NAVIGATION (New 5-Item Structure)
+       STICKY TOP NAVIGATION (Updated 5-Item Structure)
        ========================================================= -->
   <header class="site-header">
     <div class="container header-inner">
@@ -683,7 +508,7 @@
       <a class="mobile-nav-link" href="people.html"><span class="m-en">People</span><span class="m-kr">구성원</span></a>
       <a class="mobile-nav-link" href="research.html"><span class="m-en">Research</span><span class="m-kr">연구 주제</span></a>
       <a class="mobile-nav-link active" href="publications.html" aria-current="page"><span class="m-en">Publications</span><span class="m-kr">학술논문 및 저작물</span></a>
-      <a class="mobile-nav-link" href="explore.html"><span class="m-en">Explore</span><span class="m-kr">데이터 및 강연</span></a>
+      <a class="mobile-nav-link" href="explore.html"><span class="m-en">Explore</span><span class="m-kr">데이터 탐색</span></a>
     </nav>
   </header>
 
@@ -697,11 +522,11 @@
       <div class="hero-heading-row">
         <div class="title-group">
           <h1 class="hero-title">Publications</h1>
-          <span class="hero-subtitle-kr">학술논문 및 저작물</span>
+          <span class="hero-subtitle-kr">출판 및 저작물</span>
         </div>
 
         <!-- Replace the href below with Prof. Jooyoung Park's exact Google Scholar profile URL -->
-        <a class="scholar-link" href="https://scholar.google.com/scholar?q=Jooyoung+Park+Seoul+National+University" target="_blank" rel="noopener noreferrer">
+        <a class="scholar-link" href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">
           Google Scholar &#8599;
         </a>
       </div>
@@ -718,22 +543,33 @@
        ========================================================= -->
   <div class="filter-bar" aria-label="Filter and search publications">
     <div class="container filter-bar-inner">
-      <div class="filter-tabs" role="tablist" aria-label="Publication categories">
-        <button class="filter-tab active" data-category="all" role="tab" aria-selected="true">All</button>
-        <button class="filter-tab" data-category="journal" role="tab" aria-selected="false">Journal Articles</button>
-        <button class="filter-tab" data-category="book" role="tab" aria-selected="false">Books &amp; Chapters</button>
-        <button class="filter-tab" data-category="report" role="tab" aria-selected="false">Reports &amp; Other Works</button>
+      <div class="filter-top-row">
+        <div class="filter-tabs" role="tablist" aria-label="Publication categories">
+          <button class="filter-tab active" data-type="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-tab" data-type="journal" role="tab" aria-selected="false">Journal Articles</button>
+          <button class="filter-tab" data-type="book" role="tab" aria-selected="false">Books &amp; Chapters</button>
+          <button class="filter-tab" data-type="report" role="tab" aria-selected="false">Reports &amp; Other Works</button>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search by title, author, journal, or year..."
+            aria-label="Search publications"
+          />
+          <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
       </div>
 
-      <div class="search-wrap">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search title, author, journal, year..."
-          aria-label="Search publications"
-        />
-        <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">&times;</button>
+      <div class="topic-chips" role="group" aria-label="Filter by research topic">
+        <button class="topic-chip active" data-topic="all" aria-pressed="true">All Topics</button>
+        <button class="topic-chip" data-topic="Built Environment" aria-pressed="false">Built Environment</button>
+        <button class="topic-chip" data-topic="Plastics & Materials" aria-pressed="false">Plastics &amp; Materials</button>
+        <button class="topic-chip" data-topic="Water & Energy" aria-pressed="false">Water &amp; Energy</button>
+        <button class="topic-chip" data-topic="Industrial Symbiosis" aria-pressed="false">Industrial Symbiosis</button>
+        <button class="topic-chip" data-topic="Policy & Governance" aria-pressed="false">Policy &amp; Governance</button>
       </div>
     </div>
   </div>
@@ -755,502 +591,82 @@
         <div class="footer-brand">circular systems lab.</div>
         <p class="footer-dept">Department of Civil, Urban, and Environmental Engineering, Seoul National University</p>
       </div>
-      <p class="footer-copy">&copy; 2026 Circular Systems Lab.</p>
+      <div class="footer-contact">
+        <a href="mailto:jypark@snu.ac.kr">jypark@snu.ac.kr</a>
+      </div>
     </div>
   </footer>
 
   <script>
     /* =========================================================================
-       PUBLICATIONS DATASET (48 Published Works from CV)
-       To add a new publication: copy one object block below and paste it at the
-       top of the array. Entries are automatically grouped by year (descending).
-       Categories: "journal" | "book" | "report"
+       PUBLICATIONS DATASET (All 48 Works in Reverse-Chronological Order)
+       To add a new publication: copy one object block and paste it at the top.
+       Types: "journal" | "book" | "report"
+       Topics: "Built Environment" | "Plastics & Materials" | "Water & Energy" |
+               "Industrial Symbiosis" | "Policy & Governance"
        ========================================================================= */
     const PUBLICATIONS = [
-      // --- JOURNAL ARTICLES (33) ---
-      {
-        year: 2026,
-        category: "journal",
-        authors: "Song, M., Lee, C., Park, J.*, and Chung, E.",
-        title: "Life cycle assessment-guided process innovation for electrochemical lithium extraction: Insights from laboratory-scale experiments",
-        venue: "Resources, Conservation and Recycling",
-        details: "229: 108866",
-        url: "https://doi.org/10.1016/j.resconrec.2026.108866",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2026,
-        category: "journal",
-        authors: "Sapkota, S., Park, J., and Choi, J.",
-        title: "Forecasting of energy and emissions for the cement sector: a comprehensive review and scenario-based assessment",
-        venue: "Resources, Environment and Sustainability",
-        details: "23: 100298",
-        url: "https://doi.org/10.1016/j.resenv.2026.100298",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2025,
-        category: "journal",
-        authors: "Hong, Y., and Park, J.*",
-        title: "Mapping public investment in circular economy: A taxonomy-based analysis of Korea's public budgets",
-        venue: "Journal of Cleaner Production",
-        details: "533: 147054",
-        url: "https://doi.org/10.1016/j.jclepro.2025.147054",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2025,
-        category: "journal",
-        authors: "Choi, J., Paudel, A., Sapkota, S., Alsehli, M., Alshamrani, A., Park, J., Hong, Y., and Romeiko, X.",
-        title: "Comparative assessment of conventional and emerging desalination technologies: a holistic review for sustainable water solutions",
-        venue: "Desalination",
-        details: "614: 119140",
-        url: "https://doi.org/10.1016/j.desal.2025.119140",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2025,
-        category: "journal",
-        authors: "Lim, H., Soh, J., Kim, M., Lee, G., Choi, S., Park, J.*, and Oh, J.*",
-        title: "Climate benefit of timber building compared to reinforced concrete alternative: Impact of biogenic carbon modeling methods",
-        venue: "Journal of Cleaner Production",
-        details: "524: 146485",
-        url: "https://doi.org/10.1016/j.jclepro.2025.146485",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2025,
-        category: "journal",
-        authors: "Jung, S., An, S., Park, J., Park, H., and Bi, X.",
-        title: "Assessment of a critical mineral recycling network: A case study on nickel recovery from production waste in Korean eco-industrial parks",
-        venue: "Journal of Industrial Ecology",
-        details: "29(4): 1197–1207",
-        url: "https://doi.org/10.1111/jiec.70026",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2025,
-        category: "journal",
-        authors: "Moon, E., Lim, H., Seo, B., and Park, J.*",
-        title: "Material intensity and embodied carbon of Korea's residential buildings over four decades",
-        venue: "Resources, Conservation and Recycling",
-        details: "218: 108228",
-        url: "https://doi.org/10.1016/j.resconrec.2025.108228",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2025,
-        category: "journal",
-        authors: "Zheng, X., Cai, B., Park, J., Seo, B., Wang, S., and Shao, Z.",
-        title: "Mapping lifecycle building material embodied carbon emissions for Beijing-Tianjin-Hebei urban agglomeration",
-        venue: "Sustainable Cities and Society",
-        details: "119: 106058",
-        url: "https://doi.org/10.1016/j.scs.2024.106058",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2023,
-        category: "journal",
-        authors: "Hong, Y., Park, J.*, and Ha, Y.",
-        title: "Trade-offs between water security and energy use: Lifecycle energy of water supply options in Paju, Korea",
-        venue: "Journal of Cleaner Production",
-        details: "423: 138601",
-        url: "https://doi.org/10.1016/j.jclepro.2023.138601",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2023,
-        category: "journal",
-        authors: "Hong, Y., and Park, J.*",
-        title: "Greenhouse Gas Emissions of an Urban Water System in Korea: A case study of Paju city",
-        venue: "Journal of Korean Society of Environmental Engineers",
-        details: "45(8): 357–370",
-        url: "https://doi.org/10.4491/KSEE.2023.45.8.357",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2023,
-        category: "journal",
-        authors: "Kim, Y., Park, J., and Suh, K.",
-        title: "Analysis of Environmental Implications and Economic Feasibility for Vitalizing Agricultural Residues as Resources Considering Waste Management Cost",
-        venue: "Journal of the Korean Society of Agricultural Engineers",
-        details: "65(4): 11–23",
-        url: "https://doi.org/10.5389/KSAE.2023.65.4.011",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2023,
-        category: "journal",
-        authors: "Park, J., Jang, Y., and Son, M.",
-        title: "Dynamic plastics flow analysis for Korea between 1982–2020",
-        venue: "Journal of Korean Society of Environmental Engineers",
-        details: "45(3): 127–137",
-        url: "https://doi.org/10.4491/KSEE.2023.45.3.127",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2023,
-        category: "journal",
-        authors: "Hong, Y., and Park, J.*",
-        title: "Exploring circular water options for a water-stressed city: Water metabolism analysis for Paju City, South Korea",
-        venue: "Sustainable Cities and Society",
-        details: "89: 104355",
-        url: "https://doi.org/10.1016/j.scs.2022.104355",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2022,
-        category: "journal",
-        authors: "Kang, S., Kim, J., Lee, M., Park, J., Jeon, E., Shim, M., and Shin, Y.",
-        title: "An analysis of the temporal variability in volatile organic compounds (VOCs) within megacity Seoul and an identification of their sources",
-        venue: "Atmospheric Pollution Research",
-        details: "13(3): 101338",
-        url: "https://doi.org/10.1016/j.apr.2022.101338",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2022,
-        category: "journal",
-        authors: "Jang, Y., Son, M., and Park, J.*",
-        title: "Plastics Flow Analysis for Korea, 2017–2019",
-        venue: "Journal of Korea Society of Waste Management",
-        details: "39(3): 194–206",
-        url: "http://dx.doi.org/10.9786/kswm.2022.39.3.194",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2021,
-        category: "journal",
-        authors: "Chertow, M.R., Kanaoka, K.S., and Park, J.",
-        title: "Tracking the diffusion of industrial symbiosis scholarship using bibliometrics: Comparing across Web of Science, Scopus, and Google Scholar",
-        venue: "Journal of Industrial Ecology",
-        details: "25(4): 913–931",
-        url: "https://doi.org/10.1111/jiec.13099",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2020,
-        category: "journal",
-        authors: "Jeong, S., and Park, J.*",
-        title: "Evaluating urban water management using a water metabolism framework: a comparative analysis of three regions in Korea",
-        venue: "Resources, Conservation and Recycling",
-        details: "155: 104597",
-        url: "https://doi.org/10.1016/j.resconrec.2019.104597",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2020,
-        category: "journal",
-        authors: "Chertow, M.R., Graedel, T.E., Kanaoka, K.S., and Park, J.",
-        title: "The Hawaiian Islands: Conceptualizing an Industrial Ecology Holarchic System",
-        venue: "Sustainability",
-        details: "12(8): 3104",
-        url: "https://doi.org/10.3390/su12083104",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2020,
-        category: "journal",
-        authors: "Park, Y., Park, J.*, Kim, J., and Won, Y.",
-        title: "The patterns of scientific collaboration in the field of climate change: the analysis of a co-authorship network and the role of brokers",
-        venue: "Journal of Korea Technology Innovation Society",
-        details: "23(1): 162–180 (In Korean)",
-        url: "https://doi.org/10.35978/jktis.2020.2.23.1.162",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2019,
-        category: "journal",
-        authors: "Park, J.Y., Park, J.M., and Park, H.S.*",
-        title: "Scaling-up of industrial symbiosis in the Korean National Eco-Industrial Park Program: Examining its evolution over the 10 years between 2005–2014",
-        venue: "Journal of Industrial Ecology",
-        details: "23(1): 197–207",
-        url: "https://doi.org/10.1111/jiec.12749",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2018,
-        category: "journal",
-        authors: "Park, J.*, Duque-Hernandez, J., and Diaz-Posada, N.",
-        title: "Facilitating Business Collaborations for Industrial Symbiosis: The Pilot Experience of the Sustainable Industrial Network Program in Colombia",
-        venue: "Sustainability",
-        details: "10(10): 3637",
-        url: "https://doi.org/10.3390/su10103637",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2018,
-        category: "journal",
-        authors: "Park, J.Y.*, Diaz Posada, N.L., and Mejia-Dugand, S.",
-        title: "Challenges in implementing the extended producer responsibility in an emerging market: the end-of-life tire management in Colombia",
-        venue: "Journal of Cleaner Production",
-        details: "189: 754–762",
-        url: "https://doi.org/10.1016/j.jclepro.2018.04.058",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2018,
-        category: "journal",
-        authors: "Van Ewijk, S.*, Park, J.Y., and Chertow, M.",
-        title: "Quantifying the system-wide recovery potential of waste in the global paper life cycle",
-        venue: "Resources, Conservation and Recycling",
-        details: "134: 48–60",
-        url: "https://doi.org/10.1016/j.resconrec.2018.02.026",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2017,
-        category: "journal",
-        authors: "Boons, F.*, Chertow, M., Park, J.Y., Spekkink, W., and Shi, H.",
-        title: "Industrial symbiosis dynamics and the problem of equivalence: proposal for a comparative framework",
-        venue: "Journal of Industrial Ecology",
-        details: "21(4): 938–952",
-        url: "https://doi.org/10.1111/jiec.12468",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2016,
-        category: "journal",
-        authors: "Park, J.M., Park, J.Y., and Park, H-S.*",
-        title: "A review of the National Eco-Industrial Park Development Program in Korea: Progress and achievements in the first phase, 2005–2010",
-        venue: "Journal of Cleaner Production",
-        details: "114: 33–44",
-        url: "https://doi.org/10.1016/j.jclepro.2015.08.115",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2015,
-        category: "journal",
-        authors: "Park, J.Y., and Gupta, C.*",
-        title: "Evaluating localism in the management of post-consumer plastic bottles in Honolulu, Hawai'i: Perspectives from industrial ecology and political ecology",
-        venue: "Journal of Environmental Management",
-        details: "154: 299–306",
-        url: "https://doi.org/10.1016/j.jenvman.2015.02.042",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2014,
-        category: "journal",
-        authors: "Park, J.Y.*",
-        title: "The Evolution of Waste into a Resource: Innovation in Technologies Reusing Coal Combustion By-products using Patent Data",
-        venue: "Research Policy",
-        details: "43(10): 1816–1826",
-        url: "https://doi.org/10.1016/j.respol.2014.06.002",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2014,
-        category: "journal",
-        authors: "Park, J.Y., and Park, H.S.*",
-        title: "Securing a Competitive Advantage through Industrial Symbiosis Development: The Case of Steam Networking Practices in Ulsan",
-        venue: "Journal of Industrial Ecology",
-        details: "18(5): 677–683",
-        url: "https://doi.org/10.1111/jiec.12158",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2014,
-        category: "journal",
-        authors: "Park, J.Y.*",
-        title: "Assessing Determinants of Industrial Waste Reuse: The Case of Coal Ash in the United States",
-        venue: "Resources, Conservation and Recycling",
-        details: "92: 116–127",
-        url: "https://doi.org/10.1016/j.resconrec.2014.09.004",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2014,
-        category: "journal",
-        authors: "Park, J.Y.*, and Chertow, M.",
-        title: "Establishing and Testing the 'Reuse Potential' Indicator for Managing Wastes as Resources",
-        venue: "Journal of Environmental Management",
-        details: "137: 45–53",
-        url: "https://doi.org/10.1016/j.jenvman.2013.11.053",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2009,
-        category: "journal",
-        authors: "Park, J.Y., Choi, Y.J., Moon, S., Shin, D.Y., and Nam, K.*",
-        title: "Microbubble Suspension as a Carrier of Oxygen and Acclimated Bacteria for Phenanthrene Biodegradation",
-        venue: "Journal of Hazardous Materials",
-        details: "163(2/3): 761–767",
-        url: "https://doi.org/10.1016/j.jhazmat.2008.07.024",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2008,
-        category: "journal",
-        authors: "Choi, J.Y., Park, J.Y., Kim, Y., and Nam, K.*",
-        title: "Flow Characteristics of Microbubble Suspensions in Porous Media as an Oxygen Carrier",
-        venue: "Clean - Soil, Air, Water",
-        details: "36(1): 59–65",
-        url: "https://doi.org/10.1002/clen.200700146",
-        linkLabel: "DOI"
-      },
-      {
-        year: 2006,
-        category: "journal",
-        authors: "Park, J.Y., Lee, S., Han, J.K., and Nam, K.*",
-        title: "Mitigation of Ammonia and Hydrogen Sulfide Emission by Stable Aqueous Foam-Microbial Media",
-        venue: "Environmental Science & Technology",
-        details: "40: 3030–3035",
-        url: "https://doi.org/10.1021/es051810j",
-        linkLabel: "DOI"
-      },
-
-      // --- BOOK CHAPTERS (5) ---
-      {
-        year: 2024,
-        category: "book",
-        authors: "Park, J.",
-        title: "Chapter 14. Circular Economy in the Construction Industry for Carbon Neutrality",
-        venue: "Climate Tech Korea: Solutions Driving Innovation in Korea",
-        details: "Korea Environmental Management Association, Parkyoung",
-        url: ""
-      },
-      {
-        year: 2022,
-        category: "book",
-        authors: "Park, J.",
-        title: "Chapter 5. Circular economy that improves resource efficiency, how can it be of help to address the climate crisis?",
-        venue: "12 Hot-button Issues in the Era of Climate Crisis",
-        details: "Tae Yong Jeong (Ed.), Parkyoung",
-        url: ""
-      },
-      {
-        year: 2018,
-        category: "book",
-        authors: "Van Hoof, B., and Park, J.Y.",
-        title: "Chapter 10. Industrial ecology as a paradigm for sustainability management (La Ecología Industrial Como Paradigma de la Gerencia de la Sostenibilidad)",
-        venue: "Gobernanza y Gerencia del Desarrollo Sostenible (Governance and Management for Sustainable Development)",
-        details: "Rodriguez Becerra, M. and Alejandra Velez, M. (Eds.), Universidad de los Andes",
-        url: ""
-      },
-      {
-        year: 2016,
-        category: "book",
-        authors: "Chertow, M., and Park, J.",
-        title: "Chapter 6. Scholarship and Practice in Industrial Symbiosis: 1989–2014",
-        venue: "Taking Stock of Industrial Ecology",
-        details: "Clift, R. and Druckman, A. (Eds.), Springer",
-        url: ""
-      },
-      {
-        year: 2011,
-        category: "book",
-        authors: "Chertow, M., and Park, J.Y.",
-        title: "Reusing Non-hazardous Industrial Waste Across Business Clusters",
-        venue: "Waste: A Handbook for Management",
-        details: "Letcher, T.M. and D. Vallero (Eds.)",
-        url: ""
-      },
-
-      // --- REPORTS & OTHER WORKS (10) ---
-      {
-        year: 2025,
-        category: "report",
-        authors: "Park, J.",
-        title: "Buildings in the Era of Carbon Neutrality: EU Whole Life Carbon Policies and its Implications",
-        venue: "Review of Architecture and Building Science",
-        details: "pp. 39–41",
-        url: ""
-      },
-      {
-        year: 2025,
-        category: "report",
-        authors: "Park, J.",
-        title: "Pathways to Realizing Carbon Neutrality: The Circular Economy",
-        venue: "Carbon Neutrality and Innovation IV, TechM",
-        details: "",
-        url: "https://www.techm.kr/news/articleView.html?idxno=142748",
-        linkLabel: "Article"
-      },
-      {
-        year: 2022,
-        category: "report",
-        authors: "Joo, M., Lim, H., Park, J., and Lim, H.",
-        title: "Developing the Waste Footprint Evaluation Method of Household Consumption Expenditure",
-        venue: "Korea Environment Institute",
-        details: "ISBN: 979-11-5980-629-2",
-        url: ""
-      },
-      {
-        year: 2022,
-        category: "report",
-        authors: "Kim, H., Joo, M., Jeong, D., and Park, J.",
-        title: "Gender Perspectives in the Plastic Value Chain and Circular Economy",
-        venue: "GISTER",
-        details: "ISBN: 979-11-976952-6-1",
-        url: ""
-      },
-      {
-        year: 2022,
-        category: "report",
-        authors: "Kim, M., Lee, H., Yoo, S., Sung, C., Lee, S., and Park, J.",
-        title: "Gendered Innovations in Science and Technology and ESG: Inclusive Innovation and ESG for All",
-        venue: "GISTER",
-        details: "ISBN: 979-11-976952-4-7",
-        url: ""
-      },
-      {
-        year: 2021,
-        category: "report",
-        authors: "Park, J.",
-        title: "Chapter 3. Social Issues in the Circular Economy: Social Life Cycle Assessment Methodology and Gender Issues",
-        venue: "Green New Deal and Gendered Innovation, GISTER",
-        details: "ISBN: 979-11-976952-1-6",
-        url: ""
-      },
-      {
-        year: 2021,
-        category: "report",
-        authors: "Park, J.",
-        title: "Finding my path on the long way around",
-        venue: "Women Engineers Changing the World, Vol. 16",
-        details: "Women in Science, Engineering and Technology in Korea",
-        url: ""
-      },
-      {
-        year: 2017,
-        category: "report",
-        authors: "Park, J.Y.",
-        title: "Pioneering Industrial Symbiosis for Green Growth in Colombia",
-        venue: "Business Line (also published in French at Les Affaires)",
-        details: "October 26",
-        url: "https://www.thehindubusinessline.com/circular-economy/pioneering-industrial-symbiosis-for-green-growth-in-colombia/article9923012.ece",
-        linkLabel: "Article"
-      },
-      {
-        year: 2014,
-        category: "report",
-        authors: "Park, J.R., and Park, J.Y.",
-        title: "Sustainable and Resilient Infrastructure Design and Management: Perspectives from Infrastructure Ecology and Complex Networks Science",
-        venue: "The Magazine of the Korean Society of Civil Engineers",
-        details: "Special Feature (September, In Korean)",
-        url: ""
-      },
-      {
-        year: 2010,
-        category: "report",
-        authors: "Nam, K., Choi, Y.J., and Park, J.Y.",
-        title: "Methods of remediating contaminated subsurface using microbubble suspension",
-        venue: "Korean Patent 10-0974143",
-        details: "July 29",
-        url: ""
-      }
+      { year: 2026, type: "journal", topics: ["Plastics & Materials"], title: "Life cycle assessment-guided process innovation for electrochemical lithium extraction: Insights from laboratory-scale experiments", authors: "Song, M., Lee, C., Park, J.*, and Chung, E.", venue: "Resources, Conservation and Recycling", details: "229: 108866", link: "https://doi.org/10.1016/j.resconrec.2026.108866", linkLabel: "DOI" },
+      { year: 2026, type: "journal", topics: ["Built Environment"], title: "Forecasting of energy and emissions for the cement sector: a comprehensive review and scenario-based assessment", authors: "Sapkota, S., Park, J., and Choi, J.", venue: "Resources, Environment and Sustainability", details: "23: 100298", link: "https://doi.org/10.1016/j.resenv.2026.100298", linkLabel: "DOI" },
+      { year: 2025, type: "journal", topics: ["Policy & Governance"], title: "Mapping public investment in circular economy: A taxonomy-based analysis of Korea's public budgets", authors: "Hong, Y., and Park, J.*", venue: "Journal of Cleaner Production", details: "533: 147054", link: "https://doi.org/10.1016/j.jclepro.2025.147054", linkLabel: "DOI" },
+      { year: 2025, type: "journal", topics: ["Water & Energy"], title: "Comparative assessment of conventional and emerging desalination technologies: a holistic review for sustainable water solutions", authors: "Choi, J., Paudel, A., Sapkota, S., Alsehli, M., Alshamrani, A., Park, J., Hong, Y., and Romeiko, X.", venue: "Desalination", details: "614: 119140", link: "https://doi.org/10.1016/j.desal.2025.119140", linkLabel: "DOI" },
+      { year: 2025, type: "journal", topics: ["Built Environment"], title: "Climate benefit of timber building compared to reinforced concrete alternative: Impact of biogenic carbon modeling methods", authors: "Lim, H., Soh, J., Kim, M., Lee, G., Choi, S., Park, J.*, and Oh, J.*", venue: "Journal of Cleaner Production", details: "524: 146485", link: "https://doi.org/10.1016/j.jclepro.2025.146485", linkLabel: "DOI" },
+      { year: 2025, type: "journal", topics: ["Industrial Symbiosis", "Plastics & Materials"], title: "Assessment of a critical mineral recycling network: A case study on nickel recovery from production waste in Korean eco-industrial parks", authors: "Jung, S., An, S., Park, J., Park, H., and Bi, X.", venue: "Journal of Industrial Ecology", details: "29(4): 1197-1207", link: "https://doi.org/10.1111/jiec.70026", linkLabel: "DOI" },
+      { year: 2025, type: "journal", topics: ["Built Environment"], title: "Material intensity and embodied carbon of Korea's residential buildings over four decades", authors: "Moon, E., Lim, H., Seo, B., and Park, J.*", venue: "Resources, Conservation and Recycling", details: "218: 108228", link: "https://doi.org/10.1016/j.resconrec.2025.108228", linkLabel: "DOI" },
+      { year: 2025, type: "journal", topics: ["Built Environment"], title: "Mapping lifecycle building material embodied carbon emissions for Beijing-Tianjin-Hebei urban agglomeration", authors: "Zheng, X., Cai, B., Park, J., Seo, B., Wang, S., and Shao, Z.", venue: "Sustainable Cities and Society", details: "119: 106058", link: "https://doi.org/10.1016/j.scs.2024.106058", linkLabel: "DOI" },
+      { year: 2025, type: "report", topics: ["Built Environment", "Policy & Governance"], title: "Buildings in the Era of Carbon Neutrality: EU Whole Life Carbon Policies and its Implications", authors: "Park, J.", venue: "Review of Architecture and Building Science", details: "pp. 39-41", link: "", linkLabel: "" },
+      { year: 2025, type: "report", topics: ["Policy & Governance"], title: "Pathways to Realizing Carbon Neutrality: The Circular Economy", authors: "Park, J.", venue: "In Carbon Neutrality and Innovation IV, TechM", details: "", link: "https://www.techm.kr/news/articleView.html?idxno=142748", linkLabel: "Article" },
+      { year: 2024, type: "book", topics: ["Built Environment"], title: "Chapter 14. Circular Economy in the Construction Industry for Carbon Neutrality", authors: "Park, J.", venue: "In Climate Tech Korea: Solutions Driving Innovation in Korea", details: "Korea Environmental Management Association, Parkyoung", link: "", linkLabel: "" },
+      { year: 2023, type: "journal", topics: ["Water & Energy"], title: "Trade-offs between water security and energy use: Lifecycle energy of water supply options in Paju, Korea", authors: "Hong, Y., Park, J.*, and Ha, Y.", venue: "Journal of Cleaner Production", details: "423: 138601", link: "https://doi.org/10.1016/j.jclepro.2023.138601", linkLabel: "DOI" },
+      { year: 2023, type: "journal", topics: ["Water & Energy"], title: "Greenhouse Gas Emissions of an Urban Water System in Korea: A case study of Paju city", authors: "Hong, Y. and Park, J.*", venue: "Journal of Korean Society of Environmental Engineers", details: "45(8): 357-370", link: "https://doi.org/10.4491/KSEE.2023.45.8.357", linkLabel: "DOI" },
+      { year: 2023, type: "journal", topics: ["Plastics & Materials"], title: "Analysis of Environmental Implications and Economic Feasibility for Vitalizing Agricultural Residues as Resources Considering Waste Management Cost", authors: "Kim, Y., Park, J., and Suh, K.", venue: "Journal of the Korean Society of Agricultural Engineers", details: "65(4): 11-23", link: "https://doi.org/10.5389/KSAE.2023.65.4.011", linkLabel: "DOI" },
+      { year: 2023, type: "journal", topics: ["Plastics & Materials"], title: "Dynamic plastics flow analysis for Korea between 1982-2020", authors: "Park, J., Jang, Y., and Son, M.", venue: "Journal of Korean Society of Environmental Engineers", details: "45(3): 127-137", link: "https://doi.org/10.4491/KSEE.2023.45.3.127", linkLabel: "DOI" },
+      { year: 2023, type: "journal", topics: ["Water & Energy"], title: "Exploring circular water options for a water-stressed city: Water metabolism analysis for Paju City, South Korea", authors: "Hong, Y., and Park, J.*", venue: "Sustainable Cities and Society", details: "89: 104355", link: "https://doi.org/10.1016/j.scs.2022.104355", linkLabel: "DOI" },
+      { year: 2022, type: "journal", topics: ["Water & Energy"], title: "An analysis of the temporal variability in volatile organic compounds (VOCs) within megacity Seoul and an identification of their sources", authors: "Kang, S., Kim, J., Lee, M., Park, J., Jeon, E., Shim, M., and Shin, Y.", venue: "Atmospheric Pollution Research", details: "13(3): 101338", link: "https://doi.org/10.1016/j.apr.2022.101338", linkLabel: "DOI" },
+      { year: 2022, type: "journal", topics: ["Plastics & Materials"], title: "Plastics Flow Analysis for Korea, 2017-2019", authors: "Jang, Y., Son, M., and Park, J.*", venue: "Journal of Korea Society of Waste Management", details: "39(3): 194-206", link: "http://dx.doi.org/10.9786/kswm.2022.39.3.194", linkLabel: "DOI" },
+      { year: 2022, type: "book", topics: ["Policy & Governance"], title: "Chapter 5. Circular economy that improves resource efficiency, how can it be of help to address the climate crisis?", authors: "Park, J.", venue: "In 12 Hot-button Issues in the Era of Climate Crisis", details: "Tae Yong Jeong (Ed.), Parkyoung", link: "", linkLabel: "" },
+      { year: 2022, type: "report", topics: ["Plastics & Materials", "Policy & Governance"], title: "Developing the Waste Footprint Evaluation Method of Household Consumption Expenditure", authors: "Joo, M., Lim, H., Park, J., and Lim, H.", venue: "Korea Environment Institute", details: "ISBN: 979-11-5980-629-2", link: "", linkLabel: "" },
+      { year: 2022, type: "report", topics: ["Plastics & Materials", "Policy & Governance"], title: "Gender Perspectives in the Plastic Value Chain and Circular Economy", authors: "Kim, H., Joo, M., Jeong, D., and Park, J.", venue: "GISTER", details: "ISBN: 979-11-976952-6-1", link: "", linkLabel: "" },
+      { year: 2022, type: "report", topics: ["Policy & Governance"], title: "Gendered Innovations in Science and Technology and ESG: Inclusive Innovation and ESG for All", authors: "Kim, M., Lee, H., Yoo, S., Sung, C., Lee, S., and Park, J.", venue: "GISTER", details: "ISBN: 979-11-976952-4-7", link: "", linkLabel: "" },
+      { year: 2021, type: "journal", topics: ["Industrial Symbiosis"], title: "Tracking the diffusion of industrial symbiosis scholarship using bibliometrics: Comparing across Web of Science, Scopus, and Google Scholar", authors: "Chertow, M.R., Kanaoka, K.S., and Park, J.", venue: "Journal of Industrial Ecology", details: "25(4): 913-931", link: "https://doi.org/10.1111/jiec.13099", linkLabel: "DOI" },
+      { year: 2021, type: "report", topics: ["Policy & Governance"], title: "Chapter 3. Social Issues in the Circular Economy: Social Life Cycle Assessment Methodology and Gender Issues", authors: "Park, J.", venue: "In Green New Deal and Gendered Innovation, GISTER", details: "ISBN: 979-11-976952-1-6", link: "", linkLabel: "" },
+      { year: 2021, type: "report", topics: ["Policy & Governance"], title: "Finding my path on the long way around", authors: "Park, J.", venue: "In Women Engineers Changing the World, Vol. 16", details: "Women in Science, Engineering and Technology in Korea", link: "", linkLabel: "" },
+      { year: 2020, type: "journal", topics: ["Water & Energy"], title: "Evaluating urban water management using a water metabolism framework: a comparative analysis of three regions in Korea", authors: "Jeong, S. and Park, J.*", venue: "Resources, Conservation and Recycling", details: "155: 104597", link: "https://doi.org/10.1016/j.resconrec.2019.104597", linkLabel: "DOI" },
+      { year: 2020, type: "journal", topics: ["Industrial Symbiosis", "Policy & Governance"], title: "The Hawaiian Islands: Conceptualizing an Industrial Ecology Holarchic System", authors: "Chertow, M.R., Graedel, T.E., Kanaoka, K.S., and Park, J.", venue: "Sustainability", details: "12(8): 3104", link: "https://doi.org/10.3390/su12083104", linkLabel: "DOI" },
+      { year: 2020, type: "journal", topics: ["Policy & Governance"], title: "The patterns of scientific collaboration in the field of climate change: the analysis of a co-authorship network and the role of brokers", authors: "Park, Y., Park, J.*, Kim, J., and Won, Y.", venue: "Journal of Korea Technology Innovation Society", details: "23(1): 162-180 (In Korean)", link: "https://doi.org/10.35978/jktis.2020.2.23.1.162", linkLabel: "DOI" },
+      { year: 2019, type: "journal", topics: ["Industrial Symbiosis"], title: "Scaling-up of industrial symbiosis in the Korean National Eco-Industrial Park Program: Examining its evolution over the 10 years between 2005-2014", authors: "Park, J.Y., Park, J.M., and Park, H.S.*", venue: "Journal of Industrial Ecology", details: "23(1): 197-207", link: "https://doi.org/10.1111/jiec.12749", linkLabel: "DOI" },
+      { year: 2018, type: "journal", topics: ["Industrial Symbiosis", "Policy & Governance"], title: "Facilitating Business Collaborations for Industrial Symbiosis: The Pilot Experience of the Sustainable Industrial Network Program in Colombia", authors: "Park, J.*, Duque-Hernandez, J., and Diaz-Posada, N.", venue: "Sustainability", details: "10(10): 3637", link: "https://doi.org/10.3390/su10103637", linkLabel: "DOI" },
+      { year: 2018, type: "journal", topics: ["Policy & Governance", "Plastics & Materials"], title: "Challenges in implementing the extended producer responsibility in an emerging market: the end-of-life tire management in Colombia", authors: "Park, J.Y.*, Diaz Posada, N.L., and Mejia-Dugand, S.", venue: "Journal of Cleaner Production", details: "189: 754-762", link: "https://doi.org/10.1016/j.jclepro.2018.04.058", linkLabel: "DOI" },
+      { year: 2018, type: "journal", topics: ["Plastics & Materials"], title: "Quantifying the system-wide recovery potential of waste in the global paper life cycle", authors: "Van Ewijk, S.*, Park, J.Y., and Chertow, M.", venue: "Resources, Conservation and Recycling", details: "134: 48-60", link: "https://doi.org/10.1016/j.resconrec.2018.02.026", linkLabel: "DOI" },
+      { year: 2018, type: "book", topics: ["Industrial Symbiosis", "Policy & Governance"], title: "Chapter 10. Industrial ecology as a paradigm for sustainability management (La Ecologia Industrial Como Paradigma de la Gerencia de la Sostenibilidad)", authors: "Van Hoof, B., and Park, J.Y.", venue: "In Gobernanza y Gerencia del Desarrollo Sostenible", details: "Rodriguez Becerra, M. and Alejandra Velez, M. (Eds.), Universidad de los Andes", link: "", linkLabel: "" },
+      { year: 2017, type: "journal", topics: ["Industrial Symbiosis"], title: "Industrial symbiosis dynamics and the problem of equivalence: proposal for a comparative framework", authors: "Boons, F.*, Chertow, M., Park, J.Y., Spekkink, W., and Shi, H.", venue: "Journal of Industrial Ecology", details: "21(4): 938-952", link: "https://doi.org/10.1111/jiec.12468", linkLabel: "DOI" },
+      { year: 2017, type: "report", topics: ["Industrial Symbiosis", "Policy & Governance"], title: "Pioneering Industrial Symbiosis for Green Growth in Colombia", authors: "Park, J.Y.", venue: "Business Line (October 26; also published in French at Les Affaires)", details: "", link: "https://www.thehindubusinessline.com/circular-economy/pioneering-industrial-symbiosis-for-green-growth-in-colombia/article9923012.ece", linkLabel: "Article" },
+      { year: 2016, type: "journal", topics: ["Industrial Symbiosis"], title: "A review of the National Eco-Industrial Park Development Program in Korea: Progress and achievements in the first phase, 2005-2010", authors: "Park, J.M., Park, J.Y., and Park, H-S.*", venue: "Journal of Cleaner Production", details: "114: 33-44", link: "https://doi.org/10.1016/j.jclepro.2015.08.115", linkLabel: "DOI" },
+      { year: 2016, type: "book", topics: ["Industrial Symbiosis"], title: "Chapter 6. Scholarship and Practice in Industrial Symbiosis: 1989-2014", authors: "Chertow, M. and Park, J.", venue: "In Taking Stock of Industrial Ecology", details: "Clift, R. and Druckman, A. (Eds.), Springer", link: "", linkLabel: "" },
+      { year: 2015, type: "journal", topics: ["Plastics & Materials", "Policy & Governance"], title: "Evaluating localism in the management of post-consumer plastic bottles in Honolulu, Hawai'i: Perspectives from industrial ecology and political ecology", authors: "Park, J.Y. and Gupta, C.*", venue: "Journal of Environmental Management", details: "154: 299-306", link: "https://doi.org/10.1016/j.jenvman.2015.02.042", linkLabel: "DOI" },
+      { year: 2014, type: "journal", topics: ["Plastics & Materials", "Policy & Governance"], title: "The Evolution of Waste into a Resource: Innovation in Technologies Reusing Coal Combustion By-products using Patent Data", authors: "Park, J.Y.*", venue: "Research Policy", details: "43(10): 1816-1826", link: "https://doi.org/10.1016/j.respol.2014.06.002", linkLabel: "DOI" },
+      { year: 2014, type: "journal", topics: ["Industrial Symbiosis"], title: "Securing a Competitive Advantage through Industrial Symbiosis Development: The Case of Steam Networking Practices in Ulsan", authors: "Park, J.Y. and Park, H.S.*", venue: "Journal of Industrial Ecology", details: "18: 677-683", link: "https://doi.org/10.1111/jiec.12158", linkLabel: "DOI" },
+      { year: 2014, type: "journal", topics: ["Plastics & Materials", "Policy & Governance"], title: "Assessing Determinants of Industrial Waste Reuse: The Case of Coal Ash in the United States", authors: "Park, J.Y.*", venue: "Resources, Conservation and Recycling", details: "92: 116-127", link: "https://doi.org/10.1016/j.resconrec.2014.09.004", linkLabel: "DOI" },
+      { year: 2014, type: "journal", topics: ["Plastics & Materials", "Industrial Symbiosis"], title: "Establishing and Testing the \"Reuse Potential\" Indicator for Managing Wastes as Resources", authors: "Park, J.Y.* and Chertow, M.", venue: "Journal of Environmental Management", details: "137: 45-53", link: "https://doi.org/10.1016/j.jenvman.2013.11.053", linkLabel: "DOI" },
+      { year: 2014, type: "report", topics: ["Built Environment"], title: "Sustainable and Resilient Infrastructure Design and Management: Perspectives from Infrastructure Ecology and Complex Networks Science", authors: "Park, J.R. and Park, J.Y.", venue: "The Magazine of the Korean Society of Civil Engineers", details: "Special Feature (September, In Korean)", link: "", linkLabel: "" },
+      { year: 2011, type: "book", topics: ["Industrial Symbiosis", "Plastics & Materials"], title: "Reusing Non-hazardous Industrial Waste Across Business Clusters", authors: "Chertow, M. and Park, J.Y.", venue: "In Waste: A Handbook for Management", details: "Letcher, T.M. and D. Vallero (Eds.)", link: "", linkLabel: "" },
+      { year: 2010, type: "report", topics: ["Water & Energy"], title: "Methods of remediating contaminated subsurface using microbubble suspension", authors: "Nam, K., Choi, Y.J., and Park, J.Y.", venue: "Korean Patent 10-0974143", details: "July 29", link: "", linkLabel: "" },
+      { year: 2009, type: "journal", topics: ["Water & Energy"], title: "Microbubble Suspension as a Carrier of Oxygen and Acclimated Bacteria for Phenanthrene Biodegradation", authors: "Park, J.Y., Choi, Y.J., Moon, S., Shin, D.Y., and Nam, K.*", venue: "Journal of Hazardous Materials", details: "163(2/3): 761-767", link: "https://doi.org/10.1016/j.jhazmat.2008.07.024", linkLabel: "DOI" },
+      { year: 2008, type: "journal", topics: ["Water & Energy"], title: "Flow Characteristics of Microbubble Suspensions in Porous Media as an Oxygen Carrier", authors: "Choi, J.Y., Park, J.Y., Kim, Y., and Nam, K.*", venue: "Clean - Soil, Air, Water", details: "36(1): 59-65", link: "https://doi.org/10.1002/clen.200700146", linkLabel: "DOI" },
+      { year: 2006, type: "journal", topics: ["Water & Energy"], title: "Mitigation of Ammonia and Hydrogen Sulfide Emission by Stable Aqueous Foam-Microbial Media", authors: "Park, J.Y., Lee, S., Han, J.K., and Nam, K.*", venue: "Environmental Science and Technology", details: "40: 3030-3035", link: "https://doi.org/10.1021/es051810j", linkLabel: "DOI" }
     ];
 
     /* =========================================================================
        STATE & RENDER LOGIC
        ========================================================================= */
-    let activeCategory = "all";
+    let activeType = "all";
+    let activeTopic = "all";
     let searchQuery = "";
 
-    const CATEGORY_LABELS = {
+    const TYPE_LABELS = {
       journal: "Journal Article",
       book: "Book Chapter",
-      report: "Report / Other"
+      report: "Report & Other"
     };
 
     function escapeHtml(str) {
@@ -1263,8 +679,42 @@
 
     function formatAuthors(authorsStr) {
       const safe = escapeHtml(authorsStr);
-      // Highlight Park, J.Y.*, Park, J.Y., Park, J.*, Park, J.
       return safe.replace(/(Park,\s*J(?:\.Y\.)?\*?)/g, '<span class="author-highlight">$1</span>');
+    }
+
+    function setTopicFilter(topic) {
+      activeTopic = topic;
+      document.querySelectorAll(".topic-chip").forEach((chip) => {
+        const isActive = chip.dataset.topic === activeTopic;
+        chip.classList.toggle("active", isActive);
+        chip.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      renderPublications();
+    }
+
+    function resetFilters() {
+      activeType = "all";
+      activeTopic = "all";
+      searchQuery = "";
+
+      document.querySelectorAll(".filter-tab").forEach((t) => {
+        const isActive = t.dataset.type === "all";
+        t.classList.toggle("active", isActive);
+        t.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      document.querySelectorAll(".topic-chip").forEach((chip) => {
+        const isActive = chip.dataset.topic === "all";
+        chip.classList.toggle("active", isActive);
+        chip.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+
+      renderPublications();
     }
 
     function renderPublications() {
@@ -1272,79 +722,65 @@
       const query = searchQuery.trim().toLowerCase();
 
       const filtered = PUBLICATIONS.filter((item) => {
-        const matchesCat = activeCategory === "all" || item.category === activeCategory;
-        if (!matchesCat) return false;
+        const matchesType = activeType === "all" || item.type === activeType;
+        const matchesTopic = activeTopic === "all" || item.topics.includes(activeTopic);
+        if (!matchesType || !matchesTopic) return false;
         if (!query) return true;
 
-        const haystack = `${item.year} ${item.title} ${item.authors} ${item.venue} ${item.details}`.toLowerCase();
+        const haystack = `${item.year} ${item.title} ${item.authors} ${item.venue} ${item.details} ${item.topics.join(" ")}`.toLowerCase();
         return haystack.includes(query);
       });
 
       if (filtered.length === 0) {
-        root.innerHTML = `<div class="empty-state">No publications match your current filter or search query.</div>`;
+        root.innerHTML = `
+          <div class="empty-state">
+            <p class="empty-state-text">No matching publications found.</p>
+            <button type="button" class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+          </div>
+        `;
         return;
       }
 
-      // Group by year descending
-      const yearMap = new Map();
-      filtered.forEach((item) => {
-        if (!yearMap.has(item.year)) yearMap.set(item.year, []);
-        yearMap.get(item.year).push(item);
-      });
+      const itemsHtml = filtered.map((pub) => {
+        const titleSafe = escapeHtml(pub.title);
+        const hasUrl = pub.link && pub.link.trim() !== "";
+        const linkText = pub.linkLabel || "Link";
 
-      const sortedYears = Array.from(yearMap.keys()).sort((a, b) => b - a);
-      const showCategoryLabel = activeCategory === "all";
+        const titleContent = hasUrl
+          ? `<a href="${escapeHtml(pub.link)}" target="_blank" rel="noopener noreferrer">${titleSafe}</a>`
+          : titleSafe;
 
-      const html = sortedYears.map((year) => {
-        const itemsHtml = yearMap.get(year).map((pub) => {
-          const titleSafe = escapeHtml(pub.title);
-          const hasUrl = pub.url && pub.url.trim() !== "";
-          const linkText = pub.linkLabel || "Read";
+        const topicsHtml = pub.topics.map((t) =>
+          `<button type="button" class="pub-topic-tag" data-topic="${escapeHtml(t)}" onclick="setTopicFilter(this.dataset.topic)">${escapeHtml(t)}</button>`
+        ).join("");
 
-          const titleContent = hasUrl
-            ? `<a href="${escapeHtml(pub.url)}" target="_blank" rel="noopener noreferrer">${titleSafe}</a>`
-            : titleSafe;
+        const detailsHtml = pub.details
+          ? `<span class="pub-details">${escapeHtml(pub.details)}</span>`
+          : "";
 
-          const catHtml = showCategoryLabel
-            ? `<span class="pub-category cat-${pub.category}">${CATEGORY_LABELS[pub.category] || pub.category}</span>`
-            : "";
-
-          const detailsHtml = pub.details
-            ? `<span class="pub-details">${escapeHtml(pub.details)}</span>`
-            : "";
-
-          const linkHtml = hasUrl
-            ? `<a class="pub-link" href="${escapeHtml(pub.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkText)} &#8599;</a>`
-            : "";
-
-          return `
-            <article class="pub-item">
-              ${catHtml}
-              <h3 class="pub-title">${titleContent}</h3>
-              <p class="pub-authors">${formatAuthors(pub.authors)}</p>
-              <div class="pub-meta-row">
-                <div class="pub-venue-wrap">
-                  <span class="pub-venue">${escapeHtml(pub.venue)}</span>${detailsHtml}
-                </div>
-                ${linkHtml}
-              </div>
-            </article>
-          `;
-        }).join("");
+        const linkHtml = hasUrl
+          ? `<a class="pub-link" href="${escapeHtml(pub.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkText)} &#8599;</a>`
+          : "";
 
         return `
-          <section class="year-group" aria-label="Publications from ${year}">
-            <div class="year-col">
-              <h2 class="year-heading">${year}</h2>
+          <article class="pub-item">
+            <div class="pub-top-meta">
+              <span class="pub-category cat-${pub.type}">${TYPE_LABELS[pub.type] || pub.type}</span>
+              ${topicsHtml}
             </div>
-            <div class="year-list">
-              ${itemsHtml}
+            <h2 class="pub-title">${titleContent}</h2>
+            <p class="pub-authors">${formatAuthors(pub.authors)}</p>
+            <div class="pub-meta-row">
+              <div class="pub-venue-wrap">
+                <span class="pub-venue">${escapeHtml(pub.venue)}</span>${detailsHtml}<span class="pub-year">(${pub.year})</span>
+              </div>
+              ${linkHtml}
             </div>
-          </section>
+          </article>
         `;
       }).join("");
 
-      root.innerHTML = html;
+      root.innerHTML = `<div class="pub-list">${itemsHtml}</div>`;
     }
 
     /* =========================================================================
@@ -1352,13 +788,19 @@
        ========================================================================= */
     document.querySelectorAll(".filter-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        activeCategory = tab.dataset.category;
+        activeType = tab.dataset.type;
         document.querySelectorAll(".filter-tab").forEach((t) => {
-          const isActive = t.dataset.category === activeCategory;
+          const isActive = t.dataset.type === activeType;
           t.classList.toggle("active", isActive);
           t.setAttribute("aria-selected", isActive ? "true" : "false");
         });
         renderPublications();
+      });
+    });
+
+    document.querySelectorAll(".topic-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        setTopicFilter(chip.dataset.topic);
       });
     });
 
