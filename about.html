@@ -119,10 +119,33 @@
         .mobile-toggle {
             display: none;
             background: none;
-            border: none;
-            font-size: 1.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 1.15rem;
             cursor: pointer;
             color: var(--text-primary);
+        }
+
+        .mobile-drawer {
+            display: none;
+            flex-direction: column;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            padding: 16px 40px 24px;
+            gap: 10px;
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            font-family: 'Cabin', sans-serif;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border-color);
         }
 
         /* Hero Section */
@@ -274,7 +297,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 32px;
-            margin-bottom: 60px;
+            margin-bottom: 20px;
         }
 
         .scale-item {
@@ -344,41 +367,96 @@
             line-height: 1.6;
         }
 
-        /* Lab Culture & Educational Philosophy */
-        .culture-section {
-            padding: 60px 0 80px;
+        /* Teaching & Curriculum Section */
+        .teaching-section {
+            padding: 64px 0 80px;
             border-top: 1px solid var(--border-color);
         }
 
-        .culture-grid {
+        .course-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .course-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 28px;
+        }
+
+        .course-level {
+            display: inline-block;
+            font-family: 'Cabin', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--terracotta);
+            background-color: var(--terracotta-light);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .course-bilingual {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: start;
+            gap: 32px;
         }
 
-        .culture-block h4 {
+        .course-col h4 {
             font-family: 'Newsreader', Georgia, serif;
-            font-size: 1.5rem;
-            font-weight: 400;
-            margin-bottom: 16px;
-        }
-
-        .culture-block p {
-            color: var(--text-secondary);
-            font-size: 0.98rem;
-            line-height: 1.65;
-            margin-bottom: 20px;
-        }
-
-        .quote-box {
-            border-left: 2px solid var(--terracotta);
-            padding-left: 20px;
-            margin: 24px 0;
-            font-family: 'Newsreader', Georgia, serif;
-            font-size: 1.15rem;
-            font-style: italic;
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 10px;
             color: var(--text-primary);
+        }
+
+        .course-col p {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        .teaching-history-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .history-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        .history-card h4 {
+            font-family: 'Cabin', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .history-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.89rem;
+            color: var(--text-secondary);
+        }
+
+        .history-card li::before {
+            content: '•';
+            color: var(--terracotta);
+            margin-right: 8px;
         }
 
         /* Join Us & Contact Section */
@@ -524,9 +602,9 @@
 
         /* Responsive */
         @media (max-width: 992px) {
-            .phase-grid, .scale-banner, .areas-grid, .culture-grid, .join-wrapper {
+            .phase-grid, .scale-banner, .areas-grid, .course-bilingual, .teaching-history-grid, .join-wrapper {
                 grid-template-columns: 1fr;
-                gap: 32px;
+                gap: 24px;
             }
             .section-header {
                 grid-template-columns: 1fr;
@@ -538,14 +616,15 @@
         }
 
         @media (max-width: 768px) {
-            .container {
-                padding: 0 20px;
+            .container, .mobile-drawer {
+                padding-left: 20px;
+                padding-right: 20px;
             }
             .nav-links {
-                display: none; /* simple responsive handling */
+                display: none;
             }
             .mobile-toggle {
-                display: block;
+                display: inline-flex;
             }
             .about-title {
                 font-size: 2rem;
@@ -573,9 +652,16 @@
                 <a href="publications.html" class="nav-link">Publications</a>
                 <a href="explore.html" class="nav-link">Explore</a>
             </nav>
-            <button class="mobile-toggle" aria-label="Toggle Menu">
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
+        </div>
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="about.html">About</a>
+            <a href="people.html">People</a>
+            <a href="research.html">Research</a>
+            <a href="publications.html">Publications</a>
+            <a href="explore.html">Explore</a>
         </div>
     </header>
 
@@ -594,7 +680,7 @@
     <section class="philosophy-section">
         <div class="container">
             <div class="section-header">
-                <h3 class="section-subtitle">Research Philosophy & System Framework</h3>
+                <h3 class="section-subtitle">Research Philosophy &amp; System Framework</h3>
                 <p class="section-desc">
                     Our research proceeds from a core premise: unconstrained resource consumption generates supply risks and environmental impacts that can only be mitigated by transitioning to a circular economy. We quantify physical resource stocks and flows to discover actionable decarbonization and material efficiency pathways.
                 </p>
@@ -621,8 +707,8 @@
                 </div>
                 <div class="phase-card">
                     <span class="phase-num phase-3-num">Phase 3</span>
-                    <h4>Transition & Governance</h4>
-                    <div class="phase-method">Implementation & Policy</div>
+                    <h4>Transition &amp; Governance</h4>
+                    <div class="phase-method">Implementation &amp; Policy</div>
                     <p>Translating scientific evidence into actionable policy and industrial frameworks. We analyze public investment taxonomies, evaluate Extended Producer Responsibility (EPR) barriers, and model industrial symbiosis networks.</p>
                 </div>
             </div>
@@ -631,17 +717,17 @@
             <div class="scale-banner">
                 <div class="scale-item">
                     <div class="scale-label">Scale 01</div>
-                    <h5 class="scale-title">Product & Technology</h5>
+                    <h5 class="scale-title">Product &amp; Technology</h5>
                     <p class="scale-desc">Materials, EV batteries, solar PV, recycling technology performance</p>
                 </div>
                 <div class="scale-item">
                     <div class="scale-label">Scale 02</div>
-                    <h5 class="scale-title">City & Built Environment</h5>
-                    <p class="scale-desc">Residential & non-residential building stock, urban water networks, infrastructure</p>
+                    <h5 class="scale-title">City &amp; Built Environment</h5>
+                    <p class="scale-desc">Residential &amp; non-residential building stock, urban water networks, infrastructure</p>
                 </div>
                 <div class="scale-item">
                     <div class="scale-label">Scale 03</div>
-                    <h5 class="scale-title">National & Policy</h5>
+                    <h5 class="scale-title">National &amp; Policy</h5>
                     <p class="scale-desc">National material flows, public green budgets, circular economy governance</p>
                 </div>
             </div>
@@ -662,14 +748,14 @@
                 <div class="area-item">
                     <div class="area-num">01</div>
                     <div class="area-content">
-                        <h4>Built Environment & Embodied Carbon</h4>
+                        <h4>Built Environment &amp; Embodied Carbon</h4>
                         <p>Constructing national-scale databases of material intensity and embodied carbon across millions of structures. Researching building service life extension, timber hybrid structures, and whole-life carbon mitigation pathways.</p>
                     </div>
                 </div>
                 <div class="area-item">
                     <div class="area-num">02</div>
                     <div class="area-content">
-                        <h4>Plastics & Circular Materials</h4>
+                        <h4>Plastics &amp; Circular Materials</h4>
                         <p>Conducting high-resolution dynamic material flow analysis for plastics over multi-decade lifecycles, evaluating recycling technologies, and assessing resource recovery potential for emerging technologies like EV batteries and solar PV.</p>
                     </div>
                 </div>
@@ -683,7 +769,7 @@
                 <div class="area-item">
                     <div class="area-num">04</div>
                     <div class="area-content">
-                        <h4>Circular Economy Policy & Finance</h4>
+                        <h4>Circular Economy Policy &amp; Finance</h4>
                         <p>Mapping public investment in the circular economy through taxonomy-based budget analysis, assessing Extended Producer Responsibility (EPR) governance, and modeling industrial symbiosis.</p>
                     </div>
                 </div>
@@ -691,34 +777,118 @@
         </div>
     </section>
 
-    <!-- Educational Philosophy & Culture -->
-    <section class="culture-section">
+    <!-- Teaching & Curriculum Section -->
+    <section class="teaching-section" id="teaching">
         <div class="container">
             <div class="section-header">
-                <h3 class="section-subtitle">Educational Philosophy & Lab Culture</h3>
+                <h3 class="section-subtitle">Teaching &amp; Curriculum</h3>
                 <p class="section-desc">
-                    Environmental engineers of the 21st century must move beyond narrow technical competence to become system-level problem solvers and decision-makers.
+                    Courses at Seoul National University integrating sustainable engineering, material flow analysis (MFA), and life cycle assessment (LCA), alongside prior university teaching and external executive workshops.
                 </p>
             </div>
 
-            <div class="culture-grid">
-                <div class="culture-block">
-                    <h4>Systems Thinking for Real-World Problems</h4>
-                    <p>
-                        We cultivate researchers who can define and solve environmental challenges by integrating engineering depth with systems thinking and data-driven analytical skills. Our members are trained in Python, GIS, LCA modeling software (e.g., Brightway), and quantitative material flow analysis.
-                    </p>
-                    <div class="quote-box">
-                        "We believe that addressing global environmental limits requires both disciplinary rigor and the ability to integrate across engineering, economics, and policy."
+            <div class="course-list">
+                <article class="course-card">
+                    <span class="course-level">Undergraduate · 3rd Year</span>
+                    <div class="course-bilingual">
+                        <div class="course-col">
+                            <h4>Sustainable Engineering for Civil and Environmental Systems</h4>
+                            <p>Sustainable engineering is the development of engineering solutions to advance human well-being while minimizing adverse impacts on the economy, environment, and society. It focuses on analyzing how efficiently and sustainably physical materials are managed across production and consumption systems—including electronics, vehicles and batteries, packaging, plastics, building and construction, textiles, water resources, food, and nutrients. Civil and environmental systems draw increasing attention due to their resource consumption, waste, and greenhouse gas emissions, making their design, construction, operation, and management critical for net-zero and SDG targets.</p>
+                        </div>
+                        <div class="course-col">
+                            <h4>건설환경시스템 지속가능공학 (학부 3학년)</h4>
+                            <p>지속가능공학은 인간 삶의 복지를 추구하되 경제, 환경, 사회에 미치는 부정적인 영향은 줄이는 공학적 해법을 추구하는 학문으로, 생산과 소비 전 과정에서 필수적인 물질 자원을 얼마나 효율적이고 지속가능하게 관리하는지에 초점을 둔다. 전자제품, 자동차·배터리, 포장재, 플라스틱, 건설자재, 섬유, 수자원, 식품·영양물 등 순환경제 전략이 논의되는 가운데, 도시와 건축물·구조물·교통시설·환경기초시설은 건설·운영·해체 전 과정에서 많은 자원과 폐기물·온실가스를 발생시킨다. 본 교과는 기본 원리와 개념, 방법론, 적용 사례 및 최신 동향을 개괄한다.</p>
+                        </div>
                     </div>
+                </article>
+
+                <article class="course-card">
+                    <span class="course-level">Graduate</span>
+                    <div class="course-bilingual">
+                        <div class="course-col">
+                            <h4>Introduction to Sustainable Engineering</h4>
+                            <p>Aims to help students understand how engineering contributes to sustainable development and equip them with foundational capacities for sustainable engineering. Students analyze drivers of global environmental change, learn sustainability assessment methods, and explore alternative approaches including material flow analysis, cost-benefit analysis, life cycle sustainability assessment, and environmentally-extended input-output analysis.</p>
+                        </div>
+                        <div class="course-col">
+                            <h4>지속가능공학환경개론 (대학원)</h4>
+                            <p>지속가능발전을 위한 공학의 역할을 이해하고 기본 역량을 함양하는 것을 목표로 한다. 글로컬 환경변화의 원인을 파악하고 지속가능성을 평가하는 방법을 배우며, 다양한 접근법과 공학적 해결책을 탐색한다.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="course-card">
+                    <span class="course-level">Graduate Seminar</span>
+                    <div class="course-bilingual">
+                        <div class="course-col">
+                            <h4>Infrasphere Seminar, Sustainable Environment</h4>
+                            <p>‘Infrasphere’ refers to physical and non-physical systems that serve as a base for all social activities. Building on talks by domestic and international experts, this seminar helps graduate students in civil and environmental engineering gain insights into sustainable environment challenges and explore scholarly and practical responses.</p>
+                        </div>
+                        <div class="course-col">
+                            <h4>인프라스피어 세미나 (대학원)</h4>
+                            <p>‘인프라스피어’란 인간의 사회적 활동에 기반이 되는 물리적·비물리적 체계를 일컫는 개념이다. 지속가능한 환경을 위한 인프라스피어를 주제로 국내외 전문가를 초청해 과제와 동향을 논의하며, 건설환경 전공 대학원생이 당면 문제를 통찰하고 접근법을 탐색하도록 한다.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="course-card">
+                    <span class="course-level">Graduate</span>
+                    <div class="course-bilingual">
+                        <div class="course-col">
+                            <h4>Sustainable Materials Management: Life Cycle Assessment</h4>
+                            <p>Focuses on the theory and practice of life cycle assessment as a method for evaluating the environmental sustainability of technologies, products, and consumption activities.</p>
+                        </div>
+                        <div class="course-col">
+                            <h4>지속가능한 물질관리: 전과정평가의 이해 (대학원)</h4>
+                            <p>생존과 번영에 필수적인 물질자원을 효율적·지속가능하게 생산하고 소비하기 위해 기술, 제품, 산업, 소비활동의 환경적 지속가능성을 평가하는 전과정평가 방법론의 이론과 실습을 다룬다.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="course-card">
+                    <span class="course-level">Graduate · Project-Based</span>
+                    <div class="course-bilingual">
+                        <div class="course-col">
+                            <h4>Sustainable Materials Management: Material Flow Analysis</h4>
+                            <p>Project-based graduate course designed around mastering the theory and application of material flow analysis. Students lead group projects spanning system definition, data collection, analysis, visualization, and interpretation to evaluate sustainable material management strategies.</p>
+                        </div>
+                        <div class="course-col">
+                            <h4>지속가능한 물질관리: 물질흐름분석 (대학원)</h4>
+                            <p>물질흐름분석의 이론과 실습을 다루는 프로젝트 기반 교과로, 시스템 정의부터 데이터 수집·분석, 시각화, 해석에 이르는 전 과정을 주도적으로 수행하며 지속가능한 물질 관리 전략을 과학적으로 분석하는 역량을 배양한다.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="teaching-history-grid">
+                <div class="history-card">
+                    <h4>Courses at Korea University</h4>
+                    <ul>
+                        <li>Industrial Ecology</li>
+                        <li>Life Cycle Assessment</li>
+                        <li>Research Method I</li>
+                        <li>Sustainable Development Seminar</li>
+                        <li>Energy and Environmental Policy</li>
+                    </ul>
                 </div>
-                <div class="culture-block">
-                    <h4>Collaborative & Inclusive Environment</h4>
-                    <p>
-                        Our lab values open inquiry, critical discussion, and mutual support. We actively support undergraduate engagement through Capstone advising and student academic clubs like <strong>Yung (융)</strong>. As a diverse research group, we place special emphasis on mentorship, supporting students to bridge rigorous research with policy impact.
-                    </p>
-                    <p>
-                        Graduates from our lab have moved into leadership roles in investment banking, LCA consultancy startups, major corporations, and leading academic institutions.
-                    </p>
+                <div class="history-card">
+                    <h4>Courses at Universidad de los Andes</h4>
+                    <ul>
+                        <li>Industrial Ecology (MEM graduate)</li>
+                        <li>Environmental Management (Undergraduate)</li>
+                        <li>Fundamentals of Ecosystem Services: Human-Nature Interactions (Undergraduate)</li>
+                    </ul>
+                </div>
+                <div class="history-card">
+                    <h4>External Teaching, Lectures &amp; Workshops</h4>
+                    <ul>
+                        <li>Resource Efficiency for a Low-Carbon Economy, SK Energy Solution College mySUNI (May 2021)</li>
+                        <li>Solid Waste Management and Circular Economy, GKC &amp; Islamic Development Bank (Dec 2019)</li>
+                        <li>Waste Management and Circular Economy in Korea, World Bank (Nov 2019)</li>
+                        <li>Recycling and Circular Economy, World Bank (Jun 2019)</li>
+                        <li>Resource Management for Circular Economy, KRIHS &amp; ADB (Sep 2019)</li>
+                        <li>Environmental Management and Sustainability Analysis, SNU (Winter 2016)</li>
+                        <li>Advanced Industrial Ecology Seminar, Yale School of Forestry &amp; Environmental Studies (Spring 2014)</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -729,7 +899,7 @@
         <div class="container">
             <div class="join-wrapper">
                 <div class="join-info">
-                    <h3>Join Us & Contact</h3>
+                    <h3>Join Us &amp; Contact</h3>
                     <p>
                         We are always looking for passionate, curious, and motivated individuals to join the Circular Systems Lab. If you are interested in industrial ecology, material flow analysis, life cycle assessment, and carbon neutrality solutions, we welcome your inquiry.
                     </p>
@@ -762,7 +932,7 @@
                     </div>
                     <div class="opp-card">
                         <h4>Undergraduate Researchers</h4>
-                        <p>SNU undergraduate students interested in internship opportunities or capstone thesis research are encouraged to reach out to discuss ongoing projects and lab participation.</p>
+                        <p>Undergraduate students from diverse universities and majors—not limited to Seoul National University—who are interested in research internships, independent study, or capstone projects are welcome to reach out to discuss ongoing work and lab participation.</p>
                     </div>
                 </div>
             </div>
@@ -793,17 +963,22 @@
                 <div class="footer-links">
                     <h5>Affiliations</h5>
                     <ul>
-                        <li><a href="https://www.snu.ac.kr" target="_blank">Seoul National University</a></li>
-                        <li><a href="https://cee.snu.ac.kr" target="_blank">Civil & Environmental Eng.</a></li>
+                        <li><a href="https://www.snu.ac.kr" target="_blank" rel="noopener">Seoul National University</a></li>
+                        <li><a href="https://cee.snu.ac.kr" target="_blank" rel="noopener">Civil &amp; Environmental Eng.</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Circular Systems Lab. All Rights Reserved.</p>
-                <p style="font-size: 0.8rem; color: var(--text-secondary);">Designed with Research Excellence & Systems Thinking</p>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Designed with Research Excellence &amp; Systems Thinking</p>
             </div>
         </div>
     </footer>
 
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        mobileToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+    </script>
 </body>
 </html>
