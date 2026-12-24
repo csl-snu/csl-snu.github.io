@@ -1,333 +1,498 @@
-<!-- ... existing code ... -->
-    .sim-bar-fill {
-      height: 100%;
-      border-radius: 4px;
-      transition: width 0.25s ease;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore — Circular Systems Lab. | Seoul National University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-color: #FBF9F5;
+      --text-primary: #1F2421;
+      --text-secondary: #5C5852;
+      --terracotta: #B85E38;
+      --terracotta-light: #F4ECE6;
+      --border-color: #E5DFD7;
+      --white: #FFFFFF;
+      --accent-green: #52796F;
+      --accent-amber: #C48A47;
+      --font-ui: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-nav: 'Cabin', sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
     }
 
-    /* Simulator Mode Switcher (Tab A / Tab B) */
-    .sim-mode-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .sim-mode-btn {
+    body {
       font-family: var(--font-ui);
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background-color: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 999px;
-      padding: 9px 18px;
-      transition: all 0.18s ease;
-    }
-
-    .sim-mode-btn:hover {
-      border-color: var(--terracotta);
-      color: var(--text-primary);
-    }
-
-    .sim-mode-btn.active {
-      background-color: var(--terracotta);
-      border-color: var(--terracotta);
-      color: var(--white);
-    }
-
-    .sim-pane {
-      display: none;
-    }
-
-    .sim-pane.active {
-      display: block;
-    }
-
-    .budget-meta-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .budget-stat {
       background-color: var(--bg-color);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 14px 16px;
-    }
-
-    .budget-stat-val {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 500;
       color: var(--text-primary);
-      line-height: 1.15;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .budget-stat-lbl {
-      font-family: var(--font-ui);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--terracotta);
-      margin-top: 4px;
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      background-color: rgba(251, 249, 245, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 200;
     }
 
-    .alloc-total-row {
+    .nav-container {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background-color: var(--bg-color);
-      border: 1px solid var(--border-color);
-      font-family: var(--font-ui);
-      font-size: 0.88rem;
-      margin-bottom: 18px;
+      height: 80px;
     }
 
-    .alloc-total-row.warn {
-      border-color: var(--terracotta);
-      background-color: var(--terracotta-light);
-      color: var(--terracotta);
-      font-weight: 600;
-    }
-
-    .budget-svg-wrap {
-      background-color: var(--bg-color);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .budget-legend {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 16px;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    /* Collapsible KEITI EPD Reference Table */
-    .epd-details {
-<!-- ... existing code ... -->
-    .dataset-links a:hover {
-      text-decoration: underline;
-    }
-
-    /* Metadata & Readiness Checklist Block */
-    .checklist-card {
-      margin-top: 28px;
-      background-color: var(--white);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 28px 32px;
-    }
-
-    .checklist-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .checklist-title {
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 400;
+    .logo {
+      font-family: var(--font-nav);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
       color: var(--text-primary);
     }
 
-    .checklist-sub {
-      font-family: var(--font-ui);
-      font-size: 0.82rem;
+    .logo span { color: var(--terracotta); margin-left: 2px; }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      font-family: var(--font-nav);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-link {
       color: var(--text-secondary);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s ease;
     }
 
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px 24px;
+    .nav-link:hover, .nav-link.active { color: var(--text-primary); font-weight: 600; }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background-color: var(--terracotta);
     }
 
-    .checklist-item {
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
       border-top: 1px solid var(--border-color);
-      padding-top: 12px;
+      background-color: var(--bg-color);
+      padding: 16px 40px 24px;
+      gap: 12px;
     }
 
-    .checklist-key {
-      font-family: var(--font-ui);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--terracotta);
-      margin-bottom: 4px;
-    }
-
-    .checklist-val {
-      font-size: 0.88rem;
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      font-family: var(--font-nav);
+      font-size: 1rem;
       color: var(--text-secondary);
-      line-height: 1.5;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    /* =========================================================
-       8. Section 4: Talks, Media & Policy Briefs
-       ========================================================= */
-<!-- ... existing code ... -->
-      .arch-layout,
-      .sim-grid,
-      .gap-grid,
-      .dataset-grid,
-      .budget-meta-strip,
-      .checklist-grid {
-        grid-template-columns: 1fr;
-      }
+    /* Hero */
+    .page-hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border-color);
     }
-<!-- ... existing code ... -->
-        <!-- Tab 3: International Benchmark -->
-        <div id="tab-bench" class="tab-pane" role="tabpanel">
-          <div class="bench-list" id="benchmarkList"></div>
+
+    .eyebrow {
+      font-family: var(--font-nav);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .page-lead {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      max-width: 820px;
+    }
+
+    /* Sections */
+    .section { padding: 64px 0; border-bottom: 1px solid var(--border-color); }
+    .section-head { margin-bottom: 28px; }
+    .section-title { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; margin-bottom: 8px; }
+    .section-desc { color: var(--text-secondary); font-size: 0.98rem; max-width: 780px; }
+
+    /* KPI Strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .kpi-label { font-family: var(--font-nav); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 6px; }
+    .kpi-val { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 500; color: var(--text-primary); line-height: 1.15; }
+    .kpi-sub { font-size: 0.84rem; color: var(--text-secondary); margin-top: 6px; }
+
+    /* Tabs & Controls */
+    .tab-bar, .sim-mode-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .tab-btn, .sim-mode-btn {
+      font-family: var(--font-nav);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--white);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover, .sim-mode-btn:hover { border-color: var(--terracotta); color: var(--text-primary); }
+    .tab-btn.active, .sim-mode-btn.active { background: var(--terracotta); border-color: var(--terracotta); color: var(--white); }
+
+    .tab-pane, .sim-pane { display: none; }
+    .tab-pane.active, .sim-pane.active { display: block; }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
+    th { font-family: var(--font-nav); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); background: var(--bg-color); }
+
+    /* Simulator */
+    .sim-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: start; }
+    .slider-row { margin-bottom: 22px; }
+    .slider-top { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+    .slider-val { color: var(--terracotta); font-family: var(--font-nav); }
+    input[type="range"] { width: 100%; accent-color: var(--terracotta); cursor: pointer; }
+    .slider-note { font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px; }
+
+    .sim-bar-wrap { margin: 16px 0; }
+    .sim-bar-label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 6px; }
+    .sim-bar-track { height: 14px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 999px; overflow: hidden; }
+    .sim-bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+
+    .sim-mode-bar { margin-bottom: 18px; }
+    .budget-meta-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+    .budget-stat { background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; }
+    .budget-stat-lbl { font-family: var(--font-nav); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+    .budget-stat-val { font-family: var(--font-serif); font-size: 1.35rem; color: var(--text-primary); margin-top: 4px; }
+
+    .alloc-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; background: var(--bg-color); }
+    .alloc-row.warn { border-color: var(--terracotta); background: var(--terracotta-light); }
+    .alloc-row input[type="number"] { width: 76px; padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 6px; font-family: var(--font-nav); text-align: right; }
+
+    /* Archive & Checklist */
+    .dataset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .dataset-card { background: var(--white); border: 1px solid var(--border-color); border-radius: 10px; padding: 24px; }
+    .badge { display: inline-block; font-family: var(--font-nav); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--terracotta-light); color: var(--terracotta); margin-bottom: 10px; }
+    .dataset-card h3 { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 8px; }
+    .dataset-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 12px; }
+    .dataset-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.88rem; font-weight: 600; color: var(--terracotta); }
+    .dataset-links a:hover { text-decoration: underline; }
+
+    .checklist-card { margin-top: 24px; background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 26px; }
+    .checklist-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+    .checklist-title { font-family: var(--font-serif); font-size: 1.4rem; }
+    .checklist-sub { font-size: 0.84rem; color: var(--text-secondary); }
+    .checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; }
+    .checklist-item { border-top: 1px solid var(--border-color); padding-top: 12px; }
+    .checklist-key { font-family: var(--font-nav); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--terracotta); margin-bottom: 4px; }
+    .checklist-val { font-size: 0.88rem; color: var(--text-secondary); }
+
+    /* Media */
+    .media-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
+    .video-placeholder {
+      background: var(--white);
+      border: 1px dashed var(--border-color);
+      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+    .media-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .media-item { background: var(--white); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px 18px; }
+    .media-meta { font-family: var(--font-nav); font-size: 0.76rem; text-transform: uppercase; color: var(--terracotta); font-weight: 700; margin-bottom: 4px; }
+    .media-title { font-weight: 600; font-size: 0.96rem; margin-bottom: 4px; }
+    .media-note { font-size: 0.86rem; color: var(--text-secondary); }
+
+    /* Details */
+    details.epd-details { margin-top: 18px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-color); padding: 12px 16px; }
+    details.epd-details summary { cursor: pointer; font-family: var(--font-nav); font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+
+    /* Footer */
+    footer { padding: 48px 0; font-size: 0.88rem; color: var(--text-secondary); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 28px; }
+    .footer-logo { font-family: var(--font-nav); font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+    .footer-logo span { color: var(--terracotta); }
+    .footer-links h5 { font-family: var(--font-nav); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-primary); margin-bottom: 10px; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 7px; }
+    .footer-bottom { border-top: 1px solid var(--border-color); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 992px) {
+      .kpi-grid, .budget-meta-strip { grid-template-columns: repeat(2, 1fr); }
+      .sim-grid, .dataset-grid, .media-grid, .checklist-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .container, .mobile-drawer { padding-left: 20px; padding-right: 20px; }
+      .nav-links { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .page-title { font-size: 2.2rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">circular systems lab<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="people.html" class="nav-link">People</a></li>
+        <li><a href="research.html" class="nav-link">Research</a></li>
+        <li><a href="publications.html" class="nav-link">Publications</a></li>
+        <li><a href="explore.html" class="nav-link active">Explore</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="about.html">About</a>
+      <a href="people.html">People</a>
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="explore.html">Explore</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Interactive Tools, Data &amp; Outreach</div>
+      <h1 class="page-title">Explore Circular Systems</h1>
+      <p class="page-lead">
+        Empirical residential building stock findings from <em>Scientific Data</em> (Seo et al., 2026), interactive policy simulators, open data archives, and public engagement records.
+      </p>
+    </div>
+  </section>
+
+  <!-- 1. Residential Stock Explorer -->
+  <section class="section" id="stock-explorer">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">01 · National Inventory</div>
+        <h2 class="section-title">South Korea Residential Stock Explorer</h2>
+        <p class="section-desc">
+          National 2023 baseline (7,412,002 residential-attributed buildings across 17 provinces). Provincial numeric tables can be appended once exported from Zenodo 19059274.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Residential GFA</div>
+          <div class="kpi-val">2.022B m²</div>
+          <div class="kpi-sub">39.4 m² per capita (2023)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Material Stock</div>
+          <div class="kpi-val">4,253.4 Mt</div>
+          <div class="kpi-sub">82.9 t/cap · Concrete 96.2%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Embodied Carbon (A1–A3)</div>
+          <div class="kpi-val">531.6 MtCO₂eq</div>
+          <div class="kpi-sub">10.4 tCO₂eq/cap · Concrete 85.3%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Gap-Filling Lift</div>
+          <div class="kpi-val">+28.2%</div>
+          <div class="kpi-sub">vs. 3,316.5 Mt registry baseline</div>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="archetypes">Archetype Breakdown</button>
+        <button class="tab-btn" data-tab="gapfill">Gap-Filling Decomposition</button>
+        <button class="tab-btn" data-tab="benchmarks">International Benchmarks</button>
+      </div>
+
+      <div class="tab-pane active" id="tab-archetypes">
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Archetype Group</th>
+                  <th>Buildings</th>
+                  <th>Res. GFA (M m²)</th>
+                  <th>Concrete (Mt)</th>
+                  <th>Steel (Mt)</th>
+                  <th>Total Stock (Mt)</th>
+                  <th>Avg. MI (kg/m²)</th>
+                  <th>Share (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>SF-WL-low</td><td>5,474,616</td><td>525.3</td><td>1,578.7</td><td>60.8</td><td>1,639.5</td><td>3,120.8</td><td>38.5%</td></tr>
+                <tr><td>MF-WL-high</td><td>164,405</td><td>1,131.3</td><td>1,915.8</td><td>74.7</td><td>1,990.6</td><td>1,759.6</td><td>46.8%</td></tr>
+                <tr><td>MF-WL-low</td><td>328,733</td><td>225.9</td><td>351.9</td><td>13.3</td><td>365.2</td><td>1,617.0</td><td>8.6%</td></tr>
+                <tr><td>Mixed-use / other</td><td>1,443,242</td><td>136.6</td><td>242.4</td><td>11.7</td><td>254.1</td><td>1,860.8</td><td>6.0%</td></tr>
+                <tr><td>MF-PC-low</td><td>1,006</td><td>3.1</td><td>3.8</td><td>0.2</td><td>4.0</td><td>1,289.1</td><td>0.1%</td></tr>
+                <tr><td><strong>Total</strong></td><td><strong>7,412,002</strong></td><td><strong>2,022.2</strong></td><td><strong>4,092.6</strong></td><td><strong>160.8</strong></td><td><strong>4,253.4</strong></td><td><strong>2,103.4</strong></td><td><strong>100.0%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-gapfill">
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Metric</th><th>Registry Baseline</th><th>Gap-Filled (BHE-Net + RF)</th><th>Change</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Residential GFA</td><td>1.589 billion m²</td><td>2.022 billion m²</td><td>+27.3%</td></tr>
+                <tr><td>Material Stock</td><td>3,316.5 Mt</td><td>4,253.4 Mt</td><td>+28.2%</td></tr>
+                <tr><td>A1–A3 Embodied Carbon</td><td>416.0 MtCO₂eq</td><td>531.6 MtCO₂eq</td><td>+27.8%</td></tr>
+                <tr><td>Stock per Capita</td><td>64.6 t/cap</td><td>82.9 t/cap</td><td>+28.3%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-benchmarks">
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Study Area (Reference Year)</th><th>Per-Capita Stock (t/cap)</th><th>Scope Note</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>South Korea, gap-filled (2023)</td><td>82.9</td><td>Concrete &amp; steel residential stock (this study)</td></tr>
+                <tr><td>EU25 (2009)</td><td>72.0</td><td>Non-metallic minerals</td></tr>
+                <tr><td>South Korea, baseline (2023)</td><td>64.6</td><td>Before gap-filling</td></tr>
+                <tr><td>Singapore (2020)</td><td>62.8</td><td>Concrete &amp; rebar</td></tr>
+                <tr><td>Gothenburg, Sweden (2016)</td><td>62.0</td><td>Multi-material residential stock</td></tr>
+                <tr><td>Chandigarh, India (2011)</td><td>50.0</td><td>Urban residential sector</td></tr>
+                <tr><td>Chiclayo, Peru (2007)</td><td>47.0</td><td>Urban residential sector</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- =========================================================
-       SECTION 2: INTERACTIVE POLICY SIMULATORS (TAB A & TAB B)
-       ========================================================= -->
-  <section class="explore-section" id="policy-simulators">
+  <!-- 2. Policy Scenario Simulators -->
+  <section class="section" id="simulators">
     <div class="container">
-      <div class="section-top">
-        <div class="section-heading-group">
-          <span class="section-badge">Policy Scenario Tools</span>
-          <h2 class="section-title">Interactive Policy Simulators</h2>
-          <p class="section-desc">
-            Test decarbonization levers for residential buildings and explore budget reallocation across Korea's circular economy public expenditure.
-          </p>
-        </div>
+      <div class="section-head">
+        <div class="eyebrow">02 · Policy Scenario Tools</div>
+        <h2 class="section-title">Interactive Policy Simulators</h2>
+        <p class="section-desc">Test building decarbonization levers and circular economy public budget reallocation.</p>
       </div>
 
-      <div class="sim-mode-bar" role="tablist" aria-label="Simulator Modes">
-        <button type="button" class="sim-mode-btn active" data-sim="sim-carbon" role="tab" aria-selected="true">
-          Tab A &middot; Embodied Carbon Mitigation
-        </button>
-        <button type="button" class="sim-mode-btn" data-sim="sim-budget" role="tab" aria-selected="false">
-          Tab B &middot; Circular Economy Public Budget
-        </button>
+      <div class="sim-mode-bar">
+        <button class="sim-mode-btn active" data-sim="carbon">Tab A: Embodied Carbon Mitigation</button>
+        <button class="sim-mode-btn" data-sim="budget">Tab B: Circular Economy Public Budget</button>
       </div>
 
-      <!-- Tab A: Embodied Carbon Mitigation Simulator -->
-      <div id="sim-carbon" class="sim-pane active" role="tabpanel">
-        <div class="sim-grid">
-          <!-- Left Panel: Controls -->
-          <div class="sim-card">
-            <h3 class="sim-card-title">Policy &amp; Material Levers</h3>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="sliderLifespan" class="slider-label">Average Building Service Life</label>
-                <span class="slider-readout" id="valLifespan">28 yrs</span>
-              </div>
-              <input type="range" id="sliderLifespan" min="20" max="80" step="1" value="28" />
-              <p class="slider-help">Korean residential baseline is 28 years, compared to 50–85 years in Europe (Moon et al., 2025).</p>
+      <div class="sim-pane active" id="sim-carbon">
+        <div class="panel sim-grid">
+          <div>
+            <div class="slider-row">
+              <div class="slider-top"><span>Average Building Service Life</span><span class="slider-val" id="lifeVal">28 yrs</span></div>
+              <input type="range" id="lifeSlider" min="20" max="80" value="28" />
+              <div class="slider-note">Korean baseline ~28 yrs vs. European 50–85 yrs (Moon et al., 2025).</div>
             </div>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="sliderTimber" class="slider-label">Timber / Hybrid Construction Share</label>
-                <span class="slider-readout" id="valTimber">0%</span>
-              </div>
-              <input type="range" id="sliderTimber" min="0" max="60" step="5" value="0" />
-              <p class="slider-help">Applies 40% whole-life GHG reduction per dynamic biogenic carbon accounting (Lim et al., 2025).</p>
+            <div class="slider-row">
+              <div class="slider-top"><span>Timber / Hybrid Construction Share</span><span class="slider-val" id="timberVal">0%</span></div>
+              <input type="range" id="timberSlider" min="0" max="60" value="0" />
+              <div class="slider-note">Up to ~40% whole-life GHG reduction under dynamic biogenic carbon accounting (Lim et al., 2025).</div>
             </div>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="sliderLowCarbon" class="slider-label">Low-Carbon Cement &amp; Slag Concrete Adoption</label>
-                <span class="slider-readout" id="valLowCarbon">0%</span>
-              </div>
-              <input type="range" id="sliderLowCarbon" min="0" max="100" step="5" value="0" />
-              <p class="slider-help">Up to 22% embodied carbon reduction based on KEITI EPD slag cement (0.463 vs. OPC 0.724 kgCO&#8322;e/kg).</p>
+            <div class="slider-row">
+              <div class="slider-top"><span>Low-Carbon Cement / Slag Adoption</span><span class="slider-val" id="slagVal">0%</span></div>
+              <input type="range" id="slagSlider" min="0" max="100" value="0" />
+              <div class="slider-note">Blast-furnace slag cement (0.463) vs. OPC (0.724 kgCO₂eq/kg), KEITI EPD Table S1.</div>
             </div>
-
-            <button type="button" id="resetSimBtn" class="reset-sim-btn">
-              <i class="fa-solid fa-rotate-left"></i> Reset to Korean Baseline
-            </button>
           </div>
 
-          <!-- Right Panel: Output Dashboard -->
-          <div class="sim-card">
-            <div class="sim-output-hero">
-              <div>
-                <div class="sim-big-num" id="simAnnualized">9.07</div>
-                <div class="sim-big-unit">kg CO&#8322;e / m&sup2; / yr (Annualized Embodied Carbon)</div>
-              </div>
-              <div class="sim-reduction-pill" id="simReductionPill">0.0% vs. Baseline</div>
+          <div>
+            <div class="sim-bar-wrap">
+              <div class="sim-bar-label"><span>Baseline Annualized Intensity</span><strong id="baseIntensityTxt">9.00 kgCO₂eq/m²/yr</strong></div>
+              <div class="sim-bar-track"><div class="sim-bar-fill" style="width: 100%; background: #9C958B;"></div></div>
             </div>
-
-            <div class="sim-bars">
-              <div>
-                <div class="sim-bar-meta">
-                  <span>Korean Baseline (254 kg CO&#8322;e/m&sup2; &divide; 28 yrs)</span>
-                  <strong>9.07 kg/m&sup2;/yr</strong>
-                </div>
-                <div class="sim-bar-track">
-                  <div class="sim-bar-fill" style="width: 71.4%; background-color: #9D968C;"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="sim-bar-meta">
-                  <span>Simulated Scenario</span>
-                  <strong id="simBarVal">9.07 kg/m&sup2;/yr</strong>
-                </div>
-                <div class="sim-bar-track">
-                  <div class="sim-bar-fill" id="simBarFill" style="width: 71.4%; background-color: var(--terracotta);"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="sim-bar-meta">
-                  <span>European Reference (~50–85 yr lifespan)</span>
-                  <strong>~5.00 kg/m&sup2;/yr</strong>
-                </div>
-                <div class="sim-bar-track">
-                  <div class="sim-bar-fill" style="width: 39.4%; background-color: var(--accent-green);"></div>
-                </div>
-              </div>
+            <div class="sim-bar-wrap">
+              <div class="sim-bar-label"><span>Simulated Annualized Intensity</span><strong id="simIntensityTxt">9.00 kgCO₂eq/m²/yr</strong></div>
+              <div class="sim-bar-track"><div class="sim-bar-fill" id="simBar" style="width: 100%; background: var(--terracotta);"></div></div>
             </div>
+            <p class="slider-note" id="reductionSummary">Net reduction: 0.0% relative to baseline.</p>
 
-            <!-- Collapsible KEITI EPD Reference Factors -->
             <details class="epd-details">
-              <summary class="epd-summary">
-                <span>KEITI EPD Reference Factors (n = 1,143)</span>
-                <i class="fa-solid fa-chevron-down"></i>
-              </summary>
-              <div class="epd-table-wrap">
-                <table class="epd-table">
-                  <thead>
-                    <tr>
-                      <th>Material</th>
-                      <th>Unit</th>
-                      <th>EPDs (n)</th>
-                      <th>Mean &plusmn; SD</th>
-                    </tr>
-                  </thead>
+              <summary>KEITI EPD Reference Statistics (Supplementary Table 1)</summary>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Material</th><th>Unit</th><th>n</th><th>Mean</th></tr></thead>
                   <tbody>
-                    <tr><td>Blast-furnace slag cement</td><td>kgCO&#8322;eq/kg</td><td>8</td><td>0.463 &plusmn; 0.062</td></tr>
-                    <tr><td>Cement (OPC)</td><td>kgCO&#8322;eq/kg</td><td>10</td><td>0.724 &plusmn; 0.125</td></tr>
-                    <tr><td>Deformed rebar</td><td>kgCO&#8322;eq/kg</td><td>10</td><td>0.495 &plusmn; 0.051</td></tr>
-                    <tr><td>Concrete 18 MPa</td><td>kgCO&#8322;eq/m&sup3;</td><td>40</td><td>234.5 &plusmn; 37.7</td></tr>
-                    <tr><td>Concrete 21 MPa</td><td>kgCO&#8322;eq/m&sup3;</td><td>235</td><td>221.6 &plusmn; 35.7</td></tr>
-                    <tr><td>Concrete 24 MPa</td><td>kgCO&#8322;eq/m&sup3;</td><td>310</td><td>245.8 &plusmn; 35.7</td></tr>
-                    <tr><td>Concrete 27 MPa</td><td>kgCO&#8322;eq/m&sup3;</td><td>268</td><td>269.5 &plusmn; 37.8</td></tr>
-                    <tr><td>Concrete 30 MPa</td><td>kgCO&#8322;eq/m&sup3;</td><td>254</td><td>281.2 &plusmn; 38.9</td></tr>
+                    <tr><td>Blast-furnace slag cement</td><td>kgCO₂eq/kg</td><td>8</td><td>0.463</td></tr>
+                    <tr><td>Cement (OPC)</td><td>kgCO₂eq/kg</td><td>10</td><td>0.724</td></tr>
+                    <tr><td>Deformed rebar</td><td>kgCO₂eq/kg</td><td>10</td><td>0.495</td></tr>
+                    <tr><td>Concrete 24 MPa</td><td>kgCO₂eq/m³</td><td>310</td><td>245.8</td></tr>
+                    <tr><td>Concrete 30 MPa</td><td>kgCO₂eq/m³</td><td>254</td><td>281.2</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -336,91 +501,34 @@
         </div>
       </div>
 
-      <!-- Tab B: Circular Economy Public Budget Explorer -->
-      <div id="sim-budget" class="sim-pane" role="tabpanel">
-        <div class="budget-meta-strip">
-          <div class="budget-stat">
-            <div class="budget-stat-val">10</div>
-            <div class="budget-stat-lbl">Ministries Mapped</div>
+      <div class="sim-pane" id="sim-budget">
+        <div class="panel">
+          <div class="budget-meta-strip">
+            <div class="budget-stat"><div class="budget-stat-lbl">Ministries Screened</div><div class="budget-stat-val">10</div></div>
+            <div class="budget-stat"><div class="budget-stat-lbl">Projects Audited</div><div class="budget-stat-val">5,592</div></div>
+            <div class="budget-stat"><div class="budget-stat-lbl">CE Budget Share</div><div class="budget-stat-val">0.3%</div></div>
+            <div class="budget-stat"><div class="budget-stat-lbl">Baseline EoL Share</div><div class="budget-stat-val">49%</div></div>
           </div>
-          <div class="budget-stat">
-            <div class="budget-stat-val">5,592</div>
-            <div class="budget-stat-lbl">Budget Projects</div>
-          </div>
-          <div class="budget-stat">
-            <div class="budget-stat-val">0.3%</div>
-            <div class="budget-stat-lbl">Circular Economy Share</div>
-          </div>
-          <div class="budget-stat">
-            <div class="budget-stat-val">49%</div>
-            <div class="budget-stat-lbl">Downstream Bias</div>
-          </div>
-        </div>
 
-        <div class="sim-grid">
-          <div class="sim-card">
-            <h3 class="sim-card-title">Lifecycle Budget Reallocation</h3>
-            <div class="alloc-total-row" id="budgetTotalRow">
-              <span>Total Allocation</span>
-              <strong id="budgetTotalVal">100%</strong>
+          <div class="sim-grid">
+            <div>
+              <div class="alloc-row" id="rowUpstream"><span>Upstream Design &amp; Prevention</span><input type="number" id="bUpstream" min="0" max="100" value="15" /></div>
+              <div class="alloc-row" id="rowReuse"><span>Reuse, Repair &amp; Remanufacturing</span><input type="number" id="bReuse" min="0" max="100" value="16" /></div>
+              <div class="alloc-row" id="rowEol"><span>Downstream Recycling &amp; Recovery</span><input type="number" id="bEol" min="0" max="100" value="49" /></div>
+              <div class="alloc-row" id="rowPolicy"><span>Policy, MRV &amp; R&amp;D</span><input type="number" id="bPolicy" min="0" max="100" value="20" /></div>
+              <p class="slider-note" id="budgetSumNote">Total allocation: 100% (normalized in chart if ≠ 100%).</p>
             </div>
 
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="bUpstream" class="slider-label">Upstream Design &amp; Prevention</label>
-                <span class="slider-readout" id="valUpstream">14%</span>
+            <div>
+              <div class="sim-bar-wrap">
+                <div class="sim-bar-label"><span>Upstream + Reuse Share (Baseline 31%)</span><strong id="upShareTxt">31%</strong></div>
+                <div class="sim-bar-track"><div class="sim-bar-fill" id="upBar" style="width: 31%; background: var(--accent-green);"></div></div>
               </div>
-              <input type="range" id="bUpstream" min="0" max="60" step="1" value="14" />
-              <p class="slider-help">Eco-design, material efficiency, and waste-avoidance R&amp;D.</p>
-            </div>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="bReuse" class="slider-label">Reuse, Repair &amp; Remanufacturing</label>
-                <span class="slider-readout" id="valReuse">17%</span>
+              <div class="sim-bar-wrap">
+                <div class="sim-bar-label"><span>Downstream Recovery Share (Baseline 49%)</span><strong id="eolShareTxt">49%</strong></div>
+                <div class="sim-bar-track"><div class="sim-bar-fill" id="eolBar" style="width: 49%; background: var(--accent-amber);"></div></div>
               </div>
-              <input type="range" id="bReuse" min="0" max="60" step="1" value="17" />
-              <p class="slider-help">Service-life extension, refurbishment, and circular business models.</p>
-            </div>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="bDownstream" class="slider-label">Downstream Recycling &amp; Recovery</label>
-                <span class="slider-readout" id="valDownstream">49%</span>
-              </div>
-              <input type="range" id="bDownstream" min="0" max="80" step="1" value="49" />
-              <p class="slider-help">Empirical baseline: 49% concentrated in waste collection &amp; recovery (Hong &amp; Park, 2025).</p>
-            </div>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="bPolicy" class="slider-label">Policy, Standards &amp; MRV</label>
-                <span class="slider-readout" id="valPolicy">20%</span>
-              </div>
-              <input type="range" id="bPolicy" min="0" max="50" step="1" value="20" />
-              <p class="slider-help">Digital Product Passports, EPR governance, and lifecycle auditing.</p>
-            </div>
-
-            <button type="button" id="resetBudgetBtn" class="reset-sim-btn">
-              <i class="fa-solid fa-rotate-left"></i> Reset to Empirical Baseline
-            </button>
-          </div>
-
-          <div class="sim-card">
-            <h3 class="sim-card-title">Portfolio Balance Comparison</h3>
-            <div class="budget-svg-wrap">
-              <svg id="budgetSvg" viewBox="0 0 520 180" width="100%" height="auto" role="img" aria-label="Baseline vs Reallocated Circular Economy Budget Bar">
-                <text x="0" y="24" font-family="Cabin, sans-serif" font-size="13" fill="#5C5852">Empirical Baseline (49% Downstream)</text>
-                <g id="svgBaseBars"></g>
-                <text x="0" y="106" font-family="Cabin, sans-serif" font-size="13" fill="#1F2421" font-weight="600">Reallocated Scenario</text>
-                <g id="svgSimBars"></g>
-              </svg>
-            </div>
-            <div class="budget-legend">
-              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--accent-green);"></span> Upstream Design &amp; Prevention</span>
-              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--accent-amber);"></span> Reuse, Repair &amp; Remanufacturing</span>
-              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--terracotta);"></span> Downstream Recycling &amp; Recovery</span>
-              <span class="legend-item"><span class="legend-swatch" style="background-color: #6B705C;"></span> Policy, Standards &amp; MRV</span>
+              <p class="slider-note">Shifting public budgets toward upstream design and circular lifecycles reduces lock-in to end-of-life waste handling.</p>
             </div>
           </div>
         </div>
@@ -428,340 +536,198 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       SECTION 3: OPEN DATASETS & TOOLS ARCHIVE
-       ========================================================= -->
-  <section class="explore-section" id="datasets">
+  <!-- 3. Data Archive -->
+  <section class="section" id="datasets">
     <div class="container">
-      <div class="section-top">
-        <div class="section-heading-group">
-          <div class="eyebrow">DATA ARCHIVE</div>
-          <h2 class="section-title">Open Datasets &amp; Research Tools</h2>
-          <p class="section-desc">
-            Empirical databases and analytical frameworks developed by the Circular Systems Lab to support reproducible industrial ecology and national policy design.
-          </p>
-        </div>
+      <div class="section-head">
+        <div class="eyebrow">03 · Open Science</div>
+        <h2 class="section-title">Research Database Archive</h2>
+        <p class="section-desc">Key datasets, repositories, and metadata readiness standards for reproducibility.</p>
       </div>
 
       <div class="dataset-grid">
-        <article class="dataset-card">
-          <div>
-            <span class="dataset-status status-open">Open Access &middot; CC BY 4.0</span>
-            <h3 class="dataset-title">Korea Building-Level Residential Stock &amp; Embodied Carbon (2023)</h3>
-            <p class="dataset-desc">
-              17 provincial GeoPackage files covering 10.7M building footprints (7.41M residential), a 300 m national grid aggregation, and provincial summary tables (Seo et al., 2026, <em>Scientific Data</em>).
-            </p>
-          </div>
+        <div class="dataset-card">
+          <span class="badge">CC BY 4.0 · Zenodo</span>
+          <h3>Korea Building-Level Residential Stock &amp; Embodied Carbon</h3>
+          <p>17 provincial GeoPackage files (10.69M footprints), 300 m national grid, and provincial summaries.</p>
           <div class="dataset-links">
-            <a href="https://doi.org/10.5281/zenodo.19059274" target="_blank" rel="noopener noreferrer">Zenodo &#8599;</a>
-            <a href="https://github.com/AI4MCM/BuildingStock" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            <a href="https://doi.org/10.5281/zenodo.19059274" target="_blank" rel="noopener">Zenodo Record</a>
+            <a href="https://github.com/AI4MCM/BuildingStock" target="_blank" rel="noopener">GitHub Code</a>
           </div>
-        </article>
-
-        <article class="dataset-card">
-          <div>
-            <span class="dataset-status status-req">Upon Request</span>
-            <h3 class="dataset-title">Korea Dynamic Plastics Flow Dataset (1962–2050)</h3>
-            <p class="dataset-desc">
-              High-resolution polymer-level dynamic material flow analysis tracking plastic production, in-use stocks, waste generation, and mechanical/chemical recycling pathways across South Korea.
-            </p>
-          </div>
-          <div class="dataset-links">
-            <a href="mailto:jy.park@snu.ac.kr?subject=Data%20Inquiry:%20Korea%20Dynamic%20Plastics%20Flow%20Dataset">Request via Email &#8599;</a>
-          </div>
-        </article>
-
-        <article class="dataset-card">
-          <div>
-            <span class="dataset-status status-pub">Published &middot; JCLP (2025)</span>
-            <h3 class="dataset-title">Circular Economy Public Budget Taxonomy</h3>
-            <p class="dataset-desc">
-              Lifecycle-based classification framework and empirical dataset mapping 5,592 Korean central government budget projects across 10 ministries to track circular economy public finance (Hong &amp; Park, 2025).
-            </p>
-          </div>
-          <div class="dataset-links">
-            <a href="https://doi.org/10.1016/j.jclepro.2025.147054" target="_blank" rel="noopener noreferrer">View Paper (DOI) &#8599;</a>
-          </div>
-        </article>
-
-        <article class="dataset-card">
-          <div>
-            <span class="dataset-status status-req">Ongoing &middot; KCL / SNU</span>
-            <h3 class="dataset-title">End-of-Life PV Panel Spatial MFA</h3>
-            <p class="dataset-desc">
-              Service-lifetime-aware material flow model and spatial mapping estimating domestic end-of-life photovoltaic panel generation and mobile recycling facility siting across South Korea.
-            </p>
-          </div>
-          <div class="dataset-links">
-            <a href="research.html#pillar-01">View Research Topic &#8599;</a>
-          </div>
-        </article>
+        </div>
+        <div class="dataset-card">
+          <span class="badge">Active Research</span>
+          <h3>Dynamic Plastics &amp; Multi-Lifecycle MFA-LCA</h3>
+          <p>Material flow accounts evaluating mechanical and pyrolysis-based chemical recycling pathways in Korea.</p>
+          <div class="dataset-links"><a href="research.html">View Related Projects</a></div>
+        </div>
       </div>
 
-      <!-- Metadata & Readiness Checklist for Publishing Datasets -->
-      <div class="checklist-card" aria-label="Metadata and Readiness Checklist">
+      <div class="checklist-card">
         <div class="checklist-head">
-          <h3 class="checklist-title">Metadata &amp; Readiness Checklist for Publishing Datasets</h3>
-          <span class="checklist-sub">FAIR &amp; Scientific Data Release Standard</span>
+          <h3 class="checklist-title">Archive Metadata &amp; Release Checklist</h3>
+          <span class="checklist-sub">Standardized documentation required before public release</span>
         </div>
         <div class="checklist-grid">
-          <div class="checklist-item">
-            <div class="checklist-key">1. DOI / Accession</div>
-            <p class="checklist-val">Persistent Zenodo/Figshare DOI and versioned code repository tag.</p>
-          </div>
-          <div class="checklist-item">
-            <div class="checklist-key">2. Schema &amp; Dictionary</div>
-            <p class="checklist-val">Variable names, units, CRS (e.g., EPSG:5179), and missing-value codes.</p>
-          </div>
-          <div class="checklist-item">
-            <div class="checklist-key">3. Spatial &amp; Temporal Scope</div>
-            <p class="checklist-val">Administrative boundaries, reference year, and EN 15978 system boundary.</p>
-          </div>
-          <div class="checklist-item">
-            <div class="checklist-key">4. License</div>
-            <p class="checklist-val">Explicit open license (e.g., CC BY 4.0) and third-party restriction notes.</p>
-          </div>
-          <div class="checklist-item">
-            <div class="checklist-key">5. QA &amp; Uncertainty</div>
-            <p class="checklist-val">Cross-validation metrics, residual bounds, and EPD sample counts.</p>
-          </div>
-          <div class="checklist-item">
-            <div class="checklist-key">6. Access Tier &amp; Citation</div>
-            <p class="checklist-val">Open download vs. controlled request workflow and BibTeX/APA citation.</p>
-          </div>
+          <div class="checklist-item"><div class="checklist-key">Persistent ID</div><div class="checklist-val">DOI / accession number and version tag</div></div>
+          <div class="checklist-item"><div class="checklist-key">Schema &amp; Units</div><div class="checklist-val">Tidy CSV/GeoPackage dictionary &amp; CRS</div></div>
+          <div class="checklist-item"><div class="checklist-key">Boundary &amp; Year</div><div class="checklist-val">Reference year, EN 15978 scope, exclusions</div></div>
+          <div class="checklist-item"><div class="checklist-key">License &amp; Tier</div><div class="checklist-val">Open, NDA-restricted, or embargoed tier</div></div>
+          <div class="checklist-item"><div class="checklist-key">QA &amp; Uncertainty</div><div class="checklist-val">Validation metrics, residuals, EPD bounds</div></div>
+          <div class="checklist-item"><div class="checklist-key">Citation</div><div class="checklist-val">Recommended BibTeX / manuscript citation</div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- =========================================================
-       SECTION 4: TALKS, MEDIA & POLICY BRIEFS
-       ========================================================= -->
-  <section class="explore-section" id="talks-media">
+  <!-- 4. Talks & Media -->
+  <section class="section" id="media">
     <div class="container">
-      <div class="section-top">
-        <div class="section-heading-group">
-          <div class="eyebrow">OUTREACH &amp; DIALOGUE</div>
-          <h2 class="section-title">Talks, Media &amp; Policy Briefs</h2>
-          <p class="section-desc">
-            Selected columns, policy reports, patents, and international forums from Prof. Jooyoung Park's CV translating industrial ecology into action.
-          </p>
+      <div class="section-head">
+        <div class="eyebrow">04 · Outreach</div>
+        <h2 class="section-title">Talks, Media &amp; Policy Briefs</h2>
+        <p class="section-desc">Selected public lectures, columns, ministerial roundtables, and patent records.</p>
+      </div>
+
+      <div class="media-grid">
+        <div class="video-placeholder">
+          <i class="fa-brands fa-youtube" style="font-size: 2.2rem; color: var(--terracotta); margin-bottom: 10px;"></i>
+          <strong>Featured Lecture Slot</strong>
+          <span style="font-size: 0.88rem; margin-top: 6px;">Embed verified seminar or keynote URL when published.</span>
         </div>
-      </div>
 
-      <div class="media-list">
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">TechM &middot; 2025</div>
-            <h3 class="media-title">
-              <a href="https://www.techm.kr/news/articleView.html?idxno=142748" target="_blank" rel="noopener noreferrer">
-                Pathways to Realizing Carbon Neutrality: The Circular Economy
-              </a>
-            </h3>
-          </div>
-          <a href="https://www.techm.kr/news/articleView.html?idxno=142748" target="_blank" rel="noopener noreferrer" class="media-link">Read Article &#8599;</a>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">Review of Architecture and Building Science &middot; 2025</div>
-            <h3 class="media-title">
-              Buildings in the Era of Carbon Neutrality: EU Whole Life Carbon Policies and its Implications (pp. 39–41)
-            </h3>
-          </div>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">Ministerial Roundtable &middot; 2025</div>
-            <h3 class="media-title">
-              Moderator, High-level Ministerial Roundtable for Action towards Circular Economy (World Environment Day)
-            </h3>
-          </div>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">UNIDO Forum &middot; 2023</div>
-            <h3 class="media-title">
-              Invited Speaker, UNIDO Multilateral Industrial Policy Forum (Vienna)
-            </h3>
-          </div>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">Global Adaptation Dialogue &middot; 2023</div>
-            <h3 class="media-title">
-              Moderator / Panelist, Global Adaptation Dialogue (Korea Adaptation Week)
-            </h3>
-          </div>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">KEI Report &middot; 2022</div>
-            <h3 class="media-title">
-              Developing the Waste Footprint Evaluation Method of Household Consumption Expenditure (ISBN 979-11-5980-629-2)
-            </h3>
-          </div>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">GISTER Policy Briefs &middot; 2021–2022</div>
-            <h3 class="media-title">
-              Gender Perspectives in the Plastic Value Chain (2022) &amp; Social LCA / Gender Issues in Circular Economy (2021)
-            </h3>
-          </div>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">Gordon Research Conference &middot; 2018</div>
-            <h3 class="media-title">
-              Invited Contribution, Gordon Research Conference on Industrial Ecology (Les Diablerets, Switzerland)
-            </h3>
-          </div>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">Business Line / Les Affaires &middot; 2017</div>
-            <h3 class="media-title">
-              <a href="https://www.thehindubusinessline.com/circular-economy/pioneering-industrial-symbiosis-for-green-growth-in-colombia/article9923012.ece" target="_blank" rel="noopener noreferrer">
-                Pioneering Industrial Symbiosis for Green Growth in Colombia
-              </a>
-            </h3>
-          </div>
-          <a href="https://www.thehindubusinessline.com/circular-economy/pioneering-industrial-symbiosis-for-green-growth-in-colombia/article9923012.ece" target="_blank" rel="noopener noreferrer" class="media-link">Read Article &#8599;</a>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">KSCE Magazine &middot; 2014</div>
-            <h3 class="media-title">
-              Sustainable and Resilient Infrastructure Design and Management (Special Feature, In Korean)
-            </h3>
-          </div>
-        </article>
-
-        <article class="media-item">
-          <div>
-            <div class="media-outlet">Korean Patent &middot; 2010</div>
-            <h3 class="media-title">
-              Methods of remediating contaminated subsurface using microbubble suspension (Patent 10-0974143)
-            </h3>
-          </div>
-        </article>
-      </div>
-
-      <!-- Video Placeholder Card -->
-      <div class="video-placeholder" data-youtube-url="">
-        <i class="fa-brands fa-youtube"></i>
-        <h4>YouTube Talks &amp; Seminar Archive &mdash; Ready for Embed URLs</h4>
-        <p>
-          Add recorded keynote URLs in <code>data-youtube-url</code> or embed iframes to showcase public lectures and policy briefings.
-        </p>
+        <ul class="media-list">
+          <li class="media-item">
+            <div class="media-meta">Policy &amp; Ministerial</div>
+            <div class="media-title">World Environment Day Circular Economy Roundtable (2025) &amp; Global Adaptation Dialogue (2023)</div>
+            <div class="media-note">High-level moderation and science-policy engagement.</div>
+          </li>
+          <li class="media-item">
+            <div class="media-meta">Columns &amp; Journals</div>
+            <div class="media-title">TechM (2025), Journal of the Architectural Institute of Korea (2025), KEI &amp; KSCE Contributions</div>
+            <div class="media-note">Translating MFA/LCA evidence for practitioners and readers.</div>
+          </li>
+          <li class="media-item">
+            <div class="media-meta">Intellectual Property</div>
+            <div class="media-title">Korean Patent No. 10-0974143</div>
+            <div class="media-note">Registered domestic patent record from lab CV.</div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- =========================================================
-       FOOTER (Exact 3-Column Match with about.html)
-       ========================================================= -->
-<!-- ... existing code ... -->
-    resetSimBtn.addEventListener("click", () => {
-      sliderLifespan.value = 28;
-      sliderTimber.value = 0;
-      sliderLowCarbon.value = 0;
-      updateSimulator();
-    });
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">circular systems lab<span>.</span></div>
+          <p>Department of Civil, Urban, and Environmental Engineering<br />Seoul National University, Seoul, South Korea</p>
+        </div>
+        <div class="footer-links">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="people.html">People</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="publications.html">Publications</a></li>
+            <li><a href="explore.html">Explore</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Affiliations</h5>
+          <ul>
+            <li><a href="https://www.snu.ac.kr" target="_blank" rel="noopener">Seoul National University</a></li>
+            <li><a href="https://cee.snu.ac.kr" target="_blank" rel="noopener">Civil &amp; Environmental Eng.</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Circular Systems Lab. All Rights Reserved.</span>
+        <span>Built for reproducible circular systems research.</span>
+      </div>
+    </div>
+  </footer>
 
-    /* =========================================================================
-       4. SECTION 2 TAB B: CIRCULAR ECONOMY PUBLIC BUDGET EXPLORER
-       ========================================================================= */
-    document.querySelectorAll(".sim-mode-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetSim = btn.dataset.sim;
-        document.querySelectorAll(".sim-mode-btn").forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        document.querySelectorAll(".sim-pane").forEach((pane) => {
-          pane.classList.toggle("active", pane.id === targetSim);
-        });
+  <script>
+    // Mobile drawer
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    mobileToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+
+    // Stock Explorer tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
       });
     });
 
-    const BUDGET_BASE = { upstream: 14, reuse: 17, downstream: 49, policy: 20 };
-    const bUpstream = document.getElementById("bUpstream");
-    const bReuse = document.getElementById("bReuse");
-    const bDownstream = document.getElementById("bDownstream");
-    const bPolicy = document.getElementById("bPolicy");
-    const resetBudgetBtn = document.getElementById("resetBudgetBtn");
-
-    function renderStackedSvgGroup(groupId, yPos, shares) {
-      const group = document.getElementById(groupId);
-      const colors = ["#52796F", "#D4A373", "#B85E38", "#6B705C"];
-      const keys = ["upstream", "reuse", "downstream", "policy"];
-      const total = keys.reduce((acc, k) => acc + shares[k], 0) || 1;
-      const totalWidth = 520;
-      let cursorX = 0;
-
-      group.innerHTML = keys.map((k, idx) => {
-        const w = (shares[k] / total) * totalWidth;
-        const rect = `<rect x="${cursorX.toFixed(1)}" y="${yPos}" width="${Math.max(w, 0).toFixed(1)}" height="28" fill="${colors[idx]}" />`;
-        const label = w >= 38
-          ? `<text x="${(cursorX + w / 2).toFixed(1)}" y="${yPos + 19}" text-anchor="middle" font-family="Cabin, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">${Math.round(shares[k])}%</text>`
-          : "";
-        cursorX += w;
-        return rect + label;
-      }).join("");
-    }
-
-    function updateBudgetExplorer() {
-      const shares = {
-        upstream: Number(bUpstream.value),
-        reuse: Number(bReuse.value),
-        downstream: Number(bDownstream.value),
-        policy: Number(bPolicy.value)
-      };
-
-      document.getElementById("valUpstream").textContent = `${shares.upstream}%`;
-      document.getElementById("valReuse").textContent = `${shares.reuse}%`;
-      document.getElementById("valDownstream").textContent = `${shares.downstream}%`;
-      document.getElementById("valPolicy").textContent = `${shares.policy}%`;
-
-      const sum = shares.upstream + shares.reuse + shares.downstream + shares.policy;
-      const totalRow = document.getElementById("budgetTotalRow");
-      const totalVal = document.getElementById("budgetTotalVal");
-      totalVal.textContent = sum === 100 ? "100% (Balanced)" : `${sum}% (Normalized in Chart)`;
-      totalRow.classList.toggle("warn", sum !== 100);
-
-      renderStackedSvgGroup("svgBaseBars", 36, BUDGET_BASE);
-      renderStackedSvgGroup("svgSimBars", 118, shares);
-    }
-
-    [bUpstream, bReuse, bDownstream, bPolicy].forEach((el) => {
-      el.addEventListener("input", updateBudgetExplorer);
+    // Simulator mode switcher
+    document.querySelectorAll('.sim-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-mode-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.sim-pane').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('sim-' + btn.dataset.sim).classList.add('active');
+      });
     });
 
-    resetBudgetBtn.addEventListener("click", () => {
-      bUpstream.value = BUDGET_BASE.upstream;
-      bReuse.value = BUDGET_BASE.reuse;
-      bDownstream.value = BUDGET_BASE.downstream;
-      bPolicy.value = BUDGET_BASE.policy;
-      updateBudgetExplorer();
-    });
+    // Carbon simulator
+    const lifeSlider = document.getElementById('lifeSlider');
+    const timberSlider = document.getElementById('timberSlider');
+    const slagSlider = document.getElementById('slagSlider');
+    const baseRate = 9.0;
 
-    window.onload = function () {
-      renderArchetypeExplorer();
-      renderBenchmarks();
-      updateSimulator();
-      updateBudgetExplorer();
-    };
+    function updateCarbonSim() {
+      const life = Number(lifeSlider.value);
+      const timber = Number(timberSlider.value);
+      const slag = Number(slagSlider.value);
+
+      document.getElementById('lifeVal').textContent = life + ' yrs';
+      document.getElementById('timberVal').textContent = timber + '%';
+      document.getElementById('slagVal').textContent = slag + '%';
+
+      const lifeFactor = 28 / life;
+      const timberFactor = 1 - (timber / 100) * 0.40 * 0.5;
+      const slagFactor = 1 - (slag / 100) * 0.22;
+      const simRate = baseRate * lifeFactor * timberFactor * slagFactor;
+      const pctChange = ((simRate - baseRate) / baseRate) * 100;
+
+      document.getElementById('simIntensityTxt').textContent = simRate.toFixed(2) + ' kgCO₂eq/m²/yr';
+      document.getElementById('simBar').style.width = Math.min(100, Math.max(8, (simRate / baseRate) * 100)) + '%';
+      document.getElementById('reductionSummary').textContent =
+        (pctChange <= 0 ? 'Net reduction: ' + Math.abs(pctChange).toFixed(1) + '% vs. baseline.' : 'Net increase: +' + pctChange.toFixed(1) + '% vs. baseline.');
+    }
+
+    [lifeSlider, timberSlider, slagSlider].forEach((el) => el.addEventListener('input', updateCarbonSim));
+    updateCarbonSim();
+
+    // Budget simulator
+    const bInputs = ['bUpstream', 'bReuse', 'bEol', 'bPolicy'].map((id) => document.getElementById(id));
+    function updateBudgetSim() {
+      const vals = bInputs.map((i) => Math.max(0, Number(i.value) || 0));
+      const sum = vals.reduce((a, b) => a + b, 0);
+      const norm = sum > 0 ? vals.map((v) => (v / sum) * 100) : [25, 25, 25, 25];
+
+      const upShare = norm[0] + norm[1];
+      const eolShare = norm[2];
+
+      document.getElementById('upShareTxt').textContent = upShare.toFixed(1) + '%';
+      document.getElementById('eolShareTxt').textContent = eolShare.toFixed(1) + '%';
+      document.getElementById('upBar').style.width = Math.min(100, upShare) + '%';
+      document.getElementById('eolBar').style.width = Math.min(100, eolShare) + '%';
+
+      const note = document.getElementById('budgetSumNote');
+      note.textContent = sum === 100
+        ? 'Total allocation: 100%.'
+        : 'Entered sum: ' + sum + '% (normalized to 100% in chart).';
+    }
+
+    bInputs.forEach((el) => el.addEventListener('input', updateBudgetSim));
+    updateBudgetSim();
   </script>
 </body>
-</html></selection-tag>
+</html>
